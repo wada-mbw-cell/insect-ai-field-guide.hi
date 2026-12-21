@@ -10,21 +10,26 @@ body {
     margin: 0;
     padding: 35px 15px 60px;
     min-height: 100vh;
+
     color: #594b38;
     font-family: 'Kiwi Maru', serif;
     text-align: center;
 
-    background-color: #e9ddc2;
+    background-color: #46513b;
     background-image:
-        radial-gradient(ellipse at 15% 20%, rgba(255,255,240,0.35), transparent 50%),
-        radial-gradient(ellipse at 85% 80%, rgba(132,104,65,0.12), transparent 55%),
+        radial-gradient(
+            ellipse at center,
+            rgba(119, 132, 91, 0.22),
+            transparent 75%
+        ),
         repeating-linear-gradient(
-            88deg,
-            rgba(120,95,60,0.025) 0px,
-            transparent 1px,
-            transparent 3px,
-            rgba(255,255,255,0.12) 4px
+            45deg,
+            transparent 0px,
+            transparent 18px,
+            rgba(235, 224, 185, 0.025) 19px,
+            transparent 20px
         );
+
     background-attachment: fixed;
     overflow-x: hidden;
 }
