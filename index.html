@@ -486,8 +486,21 @@ footer {
     }
 }
 
-  /* スマートフォン表示 */
+/* スマートフォン表示の調整 */
 @media screen and (max-width: 600px) {
+
+    body {
+        padding: 25px 24px 40px;
+        box-sizing: border-box;
+    }
+
+    main {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 20px auto;
+        padding: 28px 14px;
+    }
 
     #cam,
     #pick {
@@ -496,11 +509,21 @@ footer {
         max-width: 340px;
         box-sizing: border-box;
         margin: 14px auto;
-        padding: 16px 10px;
-        font-size: 16px;
+        padding: 15px 8px;
+        font-size: 15px;
+    }
+
+    body::before {
+        inset: 10px;
+    }
+
+    body::after {
+        inset: 10px;
+        background-size: 65px 65px;
     }
 
 }
+
     </style>
 </head><body><main><h1>森の小さな生き物図鑑</h1>
 <p>🌼 森のなかで出会った、小さな命を集めよう 🌼</p><label>🌱 森で見つけたもの： <select id="mode" style="font-size:18px;padding:8px"><option value="insect">昆虫</option><option value="plant">植物</option></select></label><button id="cam" disabled>📷 森のなかで写真を撮る</button><button id="pick" disabled>	🖼️ アルバムから選ぶ</button><input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="file" type="file" accept="image/*" hidden><p id="status">AIモデルを読み込み中…</p><canvas id="view" hidden></canvas><label id="autoLabel"><input type="checkbox" id="auto" checked> 昆虫の自動検出・切り抜き</label><button id="run" disabled>✨ この子の名前を調べる</button><div id="cropBox" hidden><p>AIに入力した切り抜き画像</p><canvas id="crop"></canvas></div><div id="results"></div><section id="stampBook"><h2>昆虫スタンプ帳</h2><p id="stampCount"></p><div id="stampGrid"></div><p id="stampNotice" role="status" aria-live="polite"></p><small>森で出会った小さな仲間たちを集めよう。</small><div style="text-align:right;margin-top:8px"><button type="button" id="stampReset" title="スタンプ帳の管理">⚙</button></div></section><footer>植物の食用・毒性の判断には使用しないでください。画像は端末内で解析します。和名検索時のみ学名をWikidataに送信します。推定スコアは正解率ではありません。<p>モデル：<a href="https://huggingface.co/Genius-Society/insecta">Genius-Society / insecta (MIT)</a> ／ <a href="https://huggingface.co/cpoisson/plantnet300k-mobilenetv3-small">PlantNet MobileNetV3 (OpenRAIL)</a> ／ 園芸名：主要種の対応表（登録種のみ） ／ 和名：<a href="https://www.wikidata.org/">Wikidata</a></p></footer></main><script>
