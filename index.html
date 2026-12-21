@@ -10,32 +10,21 @@ body {
     margin: 0;
     padding: 35px 15px 60px;
     min-height: 100vh;
-
     color: #594b38;
     font-family: 'Kiwi Maru', serif;
     text-align: center;
 
-    /* 古い絵本の紙のような背景 */
-    background-color: #eee3c9;
-
+    background-color: #e9ddc2;
     background-image:
-        radial-gradient(
-            ellipse at 20% 15%,
-            rgba(255, 255, 235, 0.75),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 85% 75%,
-            rgba(185, 158, 112, 0.15),
-            transparent 50%
-        ),
+        radial-gradient(ellipse at 15% 20%, rgba(255,255,240,0.35), transparent 50%),
+        radial-gradient(ellipse at 85% 80%, rgba(132,104,65,0.12), transparent 55%),
         repeating-linear-gradient(
-            0deg,
-            rgba(130, 105, 70, 0.025) 0px,
+            88deg,
+            rgba(120,95,60,0.025) 0px,
             transparent 1px,
-            transparent 4px
+            transparent 3px,
+            rgba(255,255,255,0.12) 4px
         );
-
     background-attachment: fixed;
     overflow-x: hidden;
 }
@@ -74,21 +63,27 @@ main {
     margin: 35px auto;
     padding: 35px 25px;
 
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            #fffdf1,
-            transparent 75%
+    background-color: #f5ecd7;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(130,100,60,0.025) 0px,
+            transparent 1px,
+            transparent 4px
         ),
-        #f8f0dd;
+        radial-gradient(
+            ellipse at 30% 20%,
+            rgba(255,255,245,0.65),
+            transparent 65%
+        );
 
-    border: 1px solid #d2bd96;
-    border-radius: 4px;
+    border: 1px solid #cbb991;
+    border-radius: 2px;
 
     box-shadow:
-        0 0 0 6px #e7d9ba,
-        0 0 0 7px #c7b18a,
-        0 12px 30px rgba(91, 73, 47, 0.18);
+        inset 0 0 25px rgba(145,115,70,0.10),
+        inset 0 0 3px rgba(120,90,50,0.15),
+        0 3px 8px rgba(80,65,40,0.12);
 }
 
 h1 {
