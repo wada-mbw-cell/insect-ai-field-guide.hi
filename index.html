@@ -1,5 +1,6 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森の小さな生き物図鑑</title><script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>\<style>
-@import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Yomogi&display=swap');
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森の小さな生き物図鑑</title><script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>\
+ <style>
+@import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Kiwi+Maru:wght@400;500&display=swap');
 
 * {
     box-sizing: border-box;
@@ -7,73 +8,167 @@
 
 body {
     margin: 0;
-    padding: 35px 15px;
+    padding: 35px 15px 60px;
     min-height: 100vh;
-    color: #344b36;
+    color: #51472f;
     font-family: 'Kiwi Maru', serif;
     text-align: center;
     background:
-        radial-gradient(ellipse at 50% 15%, #f5e8bd 0%, transparent 35%),
-        linear-gradient(180deg, #9eaf83 0%, #71875f 45%, #405c42 100%);
+        radial-gradient(ellipse at 50% 5%, #e5f4e9 0%, transparent 38%),
+        radial-gradient(ellipse at 8% 35%, #d8e6bd 0%, transparent 35%),
+        radial-gradient(ellipse at 95% 55%, #d6e5b9 0%, transparent 35%),
+        linear-gradient(#b9d8c5 0%, #dce8c5 48%, #a9bd85 100%);
     background-attachment: fixed;
-    position: relative;
+    overflow-x: hidden;
 }
 
+/* 森の木々 */
 body::before {
-    content: "";
+    content: "🌳　🌿　🍃　　　　　　　　　🍃　🌿　🌳";
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-size: clamp(30px, 6vw, 65px);
+    opacity: .65;
     pointer-events: none;
-    opacity: .45;
-    background:
-        radial-gradient(ellipse at 5% 20%, #263f2d 0 8%, transparent 9%),
-        radial-gradient(ellipse at 95% 30%, #263f2d 0 10%, transparent 11%),
-        radial-gradient(ellipse at 0% 75%, #263f2d 0 13%, transparent 14%),
-        radial-gradient(ellipse at 100% 85%, #263f2d 0 12%, transparent 13%);
+    z-index: -1;
+}
+
+/* 森の小道 */
+body::after {
+    content: "🌼　🍄　🌱　🌷　🌿　🌼　🍀　🌸";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 25px;
+    letter-spacing: 8px;
+    opacity: .8;
+    pointer-events: none;
+    z-index: -1;
 }
 
 main {
     position: relative;
     max-width: 760px;
-    margin: 0 auto;
+    margin: 35px auto;
     padding: 35px 25px;
-    border: 8px solid #8a6847;
-    border-radius: 8px;
-    background:
-        radial-gradient(ellipse at top, #fffdf0, transparent 65%),
-        #f6edda;
-    box-shadow:
-        0 12px 30px #263b2b88,
-        inset 0 0 0 3px #d7c39c;
+    background: rgba(255, 250, 230, .86);
+    border: 3px solid #b99a69;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #43573a55;
 }
 
+/* タイトル看板 */
 h1 {
-    display: inline-block;
-    margin: 5px auto 22px;
-    padding: 20px 35px;
-    color: #fff4d8;
-    font-family: 'Yomogi', cursive;
-    font-size: clamp(25px, 6vw, 38px);
-    font-weight: normal;
+    position: relative;
+    display: block;
+    margin: 0 auto 25px;
+    padding: 28px 12px;
+    color: #465b35;
+    font-family: 'Kaisei Decol', serif;
+    font-size: clamp(25px, 5vw, 39px);
+    font-weight: 700;
+    line-height: 1.6;
     letter-spacing: 3px;
-    line-height: 1.5;
     background:
-        linear-gradient(90deg, #63482f, #94734b 25%, #765438 50%, #94734b 75%, #63482f);
-    border: 5px double #d7bd8b;
-    border-radius: 5px;
-    box-shadow: 0 5px 0 #493a29;
+        repeating-linear-gradient(
+            175deg,
+            #e5c996 0px,
+            #f4dfb4 8px,
+            #d9b982 15px
+        );
+    border: 9px ridge #a77c49;
+    border-radius: 22px;
+    box-shadow:
+        0 7px 0 #795b39,
+        inset 0 0 0 3px #f8e9c7;
 }
 
-h1::before,
+h1::before {
+    content: "🍃　";
+}
+
 h1::after {
-    content: "❧";
-    color: #d9d9a5;
-    margin: 0 12px;
-    font-size: .8em;
+    content: "　🐦";
 }
 
 p {
     line-height: 1.9;
+}
+
+/* 説明文 */
+main > p {
+    color: #66583b;
+    font-size: 16px;
+}
+
+/* 撮影・画像選択ボタン */
+button {
+    position: relative;
+    margin: 12px 7px;
+    padding: 17px 25px;
+    min-width: 190px;
+    color: #63472c;
+    font-family: 'Kaisei Decol', serif;
+    font-size: 17px;
+    font-weight: 700;
+    background:
+        repeating-linear-gradient(
+            175deg,
+            #e9c995 0px,
+            #f5dfb5 8px,
+            #d9b27e 16px
+        );
+    border: 5px ridge #a77b49;
+    border-radius: 45px;
+    box-shadow:
+        0 6px 0 #785737,
+        inset 0 0 0 2px #f8e8c8;
+    cursor: pointer;
+    transition: transform .2s, filter .2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    filter: brightness(1.08);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #785737;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* 撮影・画像選択の飾り */
+#cam::before {
+    content: "📷 ";
+}
+
+#pick::before {
+    content: "🖼️ ";
+}
+
+#run {
+    background: linear-gradient(135deg, #a5b77c, #718b58);
+    color: #fffbea;
+    border-color: #63794b;
+    box-shadow: 0 6px 0 #52643d;
+}
+
+select {
+    padding: 10px 15px;
+    color: #536440;
+    font-family: inherit;
+    background: #fff9e9;
+    border: 2px solid #b99a69;
+    border-radius: 10px;
 }
 
 label {
@@ -81,117 +176,94 @@ label {
     margin: 10px 5px;
 }
 
-select {
-    padding: 10px 14px;
-    border: 2px solid #9a805b;
-    border-radius: 5px;
-    background: #fffaf0;
-    color: #40583f;
-    font: inherit;
-}
-
-button {
-    margin: 8px 5px;
-    padding: 13px 22px;
-    border: 3px solid #d2b58a;
-    border-radius: 5px;
-    color: #fff6df;
-    background: linear-gradient(#9b7952, #705036);
-    box-shadow: 0 4px 0 #4f3b29;
-    font-family: inherit;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-button:hover:not(:disabled) {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 0 #4f3b29;
-    filter: brightness(1.12);
-}
-
-button:active:not(:disabled) {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #4f3b29;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+#status {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 14px;
+    color: #536442;
+    background: #edf0d9;
+    border: 2px dashed #a7ae7b;
+    border-radius: 12px;
 }
 
 canvas {
     max-width: 100%;
     height: auto;
-    border: 5px solid #a68b62;
-    border-radius: 5px;
-    background: #fffaf0;
-}
-
-#status {
-    margin: 22px auto;
-    padding: 12px;
-    max-width: 550px;
-    color: #536c48;
-    background: #e8e9d1;
-    border: 1px dashed #9a9c72;
-    border-radius: 8px;
+    border: 5px solid #b99a69;
+    border-radius: 12px;
+    background: #fff9e9;
 }
 
 #autoLabel {
     display: block;
-    margin: 18px auto;
-    color: #526447;
+    color: #61724c;
 }
 
 #cropBox {
     margin: 20px auto;
     padding: 15px;
-    background: #eee4ce;
-    border: 2px dashed #aa936d;
-    border-radius: 8px;
+    background: #f1e6c9;
+    border: 2px dashed #b99a69;
+    border-radius: 15px;
 }
 
+/* AIの解析結果 */
 #results {
     margin: 25px auto;
     text-align: left;
 }
 
 article {
-    margin: 15px 0;
-    padding: 18px;
-    background: #fffaf0;
-    border: 2px solid #d4c3a0;
-    border-radius: 8px;
-    box-shadow: 0 3px 8px #77654822;
+    margin: 16px 0;
+    padding: 20px;
+    color: #554a34;
+    background: #fff9e9;
+    border: 2px solid #d1bb91;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px #75634222;
 }
 
 progress {
-    accent-color: #71875f;
+    accent-color: #81965d;
 }
 
 a {
-    color: #637d50;
+    color: #66804c;
 }
 
+/* 古い絵本のようなスタンプ帳 */
 #stampBook {
     position: relative;
-    margin: 45px auto 20px;
-    padding: 30px 20px;
-    border: 8px double #8c6843;
-    border-radius: 8px;
+    margin: 50px auto 25px;
+    padding: 35px 22px;
+    color: #665039;
     background:
-        repeating-linear-gradient(0deg, transparent 0 31px, #b9a47c22 32px),
-        #eee0bd;
-    box-shadow: 0 8px 0 #5b4935, 0 12px 20px #443b2c44;
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 31px,
+            #b49b7525 32px
+        ),
+        #f1dfb9;
+    border: 10px double #9a7045;
+    border-radius: 12px 25px 25px 12px;
+    box-shadow:
+        0 9px 0 #765638,
+        0 15px 25px #3d513b44,
+        inset 8px 0 0 #d5bd91;
+}
+
+#stampBook::before {
+    content: "🍄　🌼　🌿";
+    display: block;
+    margin-bottom: 12px;
+    font-size: 25px;
 }
 
 #stampBook h2 {
-    margin-top: 0;
-    color: #684d32;
-    font-family: 'Yomogi', cursive;
-    font-size: 27px;
-    font-weight: normal;
+    color: #6a4d31;
+    font-family: 'Kaisei Decol', serif;
+    font-size: 25px;
 }
 
 #stampBook h2::before {
@@ -199,22 +271,22 @@ a {
 }
 
 #stampCount {
-    color: #786044;
+    color: #81704e;
 }
 
 #stampGrid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    gap: 12px;
-    margin-top: 20px;
+    gap: 13px;
+    margin-top: 22px;
 }
 
 .stampSlot {
     min-height: 125px;
     padding: 12px 5px;
-    border: 1px dashed #ad9872;
-    border-radius: 6px;
-    background: #fff9e9;
+    background: #fff8e6;
+    border: 2px dashed #b8a078;
+    border-radius: 10px;
 }
 
 .stampSlot img {
@@ -224,8 +296,8 @@ a {
 }
 
 .stampSlot.locked {
-    opacity: .55;
-    background: #d8cfb9;
+    opacity: .5;
+    background: #e2dac5;
 }
 
 .stampSlot.locked img {
@@ -235,7 +307,7 @@ a {
 .stampSlot small {
     display: block;
     margin-top: 7px;
-    color: #67563e;
+    color: #68583e;
 }
 
 .stampSlot.fresh {
@@ -244,57 +316,49 @@ a {
 
 @keyframes stampIn {
     0% { transform: scale(.5) rotate(-12deg); }
-    70% { transform: scale(1.12) rotate(4deg); }
+    70% { transform: scale(1.1) rotate(4deg); }
     100% { transform: scale(1) rotate(0); }
 }
 
 #stampNotice {
-    color: #6d7548;
-    font-family: 'Yomogi', cursive;
+    color: #78834d;
 }
 
 #stampReset {
-    padding: 7px 12px;
+    min-width: auto;
+    padding: 8px 14px;
     font-size: 13px;
-}
-
-#stampReset:focus-visible {
-    outline: 3px solid #7c925d;
 }
 
 footer {
     margin-top: 35px;
-    padding-top: 15px;
-    color: #71805f;
-    border-top: 1px dashed #b9a47c;
+    padding-top: 18px;
+    color: #78805b;
+    border-top: 1px dashed #b9a477;
     font-size: 13px;
 }
 
 @media (max-width: 600px) {
     body {
-        padding: 15px 8px;
+        padding: 12px 8px 40px;
     }
 
     main {
+        margin: 15px auto;
         padding: 25px 12px;
-        border-width: 5px;
     }
 
     h1 {
-        padding: 15px 10px;
+        padding: 20px 8px;
         letter-spacing: 1px;
     }
 
-    h1::before,
-    h1::after {
-        margin: 0 4px;
-    }
-
     button {
-        padding: 12px 15px;
+        width: 90%;
+        max-width: 300px;
     }
 }
-</style>
+    </style>
 </head><body><main><h1>森の小さな生き物図鑑</h1>
 <p>🌼 森のなかで出会った、小さな命を集めよう 🌼</p><label>🌱 森で見つけたもの： <select id="mode" style="font-size:18px;padding:8px"><option value="insect">昆虫</option><option value="plant">植物</option></select></label><button id="cam" disabled>📷 森のなかで写真を撮る</button><button id="pick" disabled>	🖼️ アルバムから選ぶ</button><input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="file" type="file" accept="image/*" hidden><p id="status">AIモデルを読み込み中…</p><canvas id="view" hidden></canvas><label id="autoLabel"><input type="checkbox" id="auto" checked> 昆虫の自動検出・切り抜き</label><button id="run" disabled>✨ この子の名前を調べる</button><div id="cropBox" hidden><p>AIに入力した切り抜き画像</p><canvas id="crop"></canvas></div><div id="results"></div><section id="stampBook"><h2>昆虫スタンプ帳</h2><p id="stampCount"></p><div id="stampGrid"></div><p id="stampNotice" role="status" aria-live="polite"></p><small>森で出会った小さな仲間たちを集めよう。</small><div style="text-align:right;margin-top:8px"><button type="button" id="stampReset" title="スタンプ帳の管理">⚙</button></div></section><footer>植物の食用・毒性の判断には使用しないでください。画像は端末内で解析します。和名検索時のみ学名をWikidataに送信します。推定スコアは正解率ではありません。<p>モデル：<a href="https://huggingface.co/Genius-Society/insecta">Genius-Society / insecta (MIT)</a> ／ <a href="https://huggingface.co/cpoisson/plantnet300k-mobilenetv3-small">PlantNet MobileNetV3 (OpenRAIL)</a> ／ 園芸名：主要種の対応表（登録種のみ） ／ 和名：<a href="https://www.wikidata.org/">Wikidata</a></p></footer></main><script>
 const $=id=>document.getElementById(id), statusText=s=>$('status').textContent=s;
