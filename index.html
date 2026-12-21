@@ -34,9 +34,16 @@ body {
     overflow-x: hidden;
 }
 
-/* 森の木々 */
+  /* 画面全体を囲むアンティークゴールドの額縁 */
 body::before {
-    
+    content: "";
+    position: fixed;
+    inset: 15px;
+    border: 4px double #c5a45b;
+    outline: 1px solid rgba(197, 164, 91, 0.65);
+    outline-offset: 5px;
+    pointer-events: none;
+    z-index: 9999;
 }
 
 /* 森の小道 */
