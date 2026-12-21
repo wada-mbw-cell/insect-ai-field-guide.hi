@@ -1,1 +1,77 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昆虫AI図鑑</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            background: #eef5ee;
+            padding: 20px;
+        }
+        button {
+            background: #28744f;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            font-size: 18px;
+        }
+        img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>昆虫AI図鑑</h1>
+    <p>昆虫の写真から種類を調べよう！</p>
+
+    <button onclick="document.getElementById('camera').click()">
+        写真を撮影
+    </button>
+
+    <button onclick="document.getElementById('file').click()">
+        画像を選択
+    </button>
+
+    <input type="file" id="camera"
+           accept="image/*" capture="environment" hidden>
+
+    <input type="file" id="file"
+           accept="image/*" hidden>
+
+    <p id="status"></p>
+    <img id="preview">
+
+    <script>
+        function showImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const img = document.getElementById("preview");
+
+            if (img.src.startsWith("blob:")) {
+                URL.revokeObjectURL(img.src);
+            }
+
+            img.src = URL.createObjectURL(file);
+
+            document.getElementById("status").textContent =
+                "画像の読み込みに成功しました！";
+        }
+
+        document.getElementById("camera")
+            .addEventListener("change", showImage);
+
+        document.getElementById("file")
+            .addEventListener("change", showImage);
+    </script>
+</body>
+</html>
+
