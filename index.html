@@ -10,14 +10,32 @@ body {
     margin: 0;
     padding: 35px 15px 60px;
     min-height: 100vh;
-    color: #51472f;
+
+    color: #594b38;
     font-family: 'Kiwi Maru', serif;
     text-align: center;
-    background:
-        radial-gradient(ellipse at 50% 5%, #e5f4e9 0%, transparent 38%),
-        radial-gradient(ellipse at 8% 35%, #d8e6bd 0%, transparent 35%),
-        radial-gradient(ellipse at 95% 55%, #d6e5b9 0%, transparent 35%),
-        linear-gradient(#b9d8c5 0%, #dce8c5 48%, #a9bd85 100%);
+
+    /* 古い絵本の紙のような背景 */
+    background-color: #eee3c9;
+
+    background-image:
+        radial-gradient(
+            ellipse at 20% 15%,
+            rgba(255, 255, 235, 0.75),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(185, 158, 112, 0.15),
+            transparent 50%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(130, 105, 70, 0.025) 0px,
+            transparent 1px,
+            transparent 4px
+        );
+
     background-attachment: fixed;
     overflow-x: hidden;
 }
@@ -55,10 +73,22 @@ main {
     max-width: 760px;
     margin: 35px auto;
     padding: 35px 25px;
-    background: rgba(255, 250, 230, .86);
-    border: 3px solid #b99a69;
-    border-radius: 18px;
-    box-shadow: 0 12px 35px #43573a55;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #fffdf1,
+            transparent 75%
+        ),
+        #f8f0dd;
+
+    border: 1px solid #d2bd96;
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 0 6px #e7d9ba,
+        0 0 0 7px #c7b18a,
+        0 12px 30px rgba(91, 73, 47, 0.18);
 }
 
 h1 {
