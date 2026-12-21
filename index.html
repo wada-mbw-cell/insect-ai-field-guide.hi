@@ -102,6 +102,16 @@ main::after {
     pointer-events: none;
 }
 
+  /* 古い紙の繊維と質感 */
+main {
+    background-color: #eee2c5;
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 20% 20%, #f8f0dc, transparent 70%),
+        radial-gradient(ellipse at 80% 85%, #d8c59f, transparent 75%);
+    background-blend-mode: multiply, normal, normal;
+}
+
 h1 {
     position: relative;
     display: block;
