@@ -62,37 +62,60 @@ main {
 }
 
 /* タイトル看板 */
-h1 {
+   h1 {
     position: relative;
     display: block;
-    margin: 0 auto 25px;
-    padding: 28px 12px;
-    color: #465b35;
+    margin: 15px auto 30px;
+    padding: 30px 15px;
+    color: #52613b;
     font-family: 'Kaisei Decol', serif;
     font-size: clamp(25px, 5vw, 39px);
     font-weight: 700;
-    line-height: 1.6;
     letter-spacing: 3px;
+    line-height: 1.5;
+
+    /* 優しい木目 */
     background:
         repeating-linear-gradient(
-            175deg,
-            #e5c996 0px,
-            #f4dfb4 8px,
-            #d9b982 15px
+            178deg,
+            transparent 0px,
+            #ffffff18 5px,
+            transparent 10px,
+            #9b704022 16px,
+            transparent 23px
+        ),
+        linear-gradient(
+            180deg,
+            #f4dfb5 0%,
+            #e9ca94 35%,
+            #f2d9aa 65%,
+            #e4c18a 100%
         );
-    border: 9px ridge #a77c49;
-    border-radius: 22px;
+
+    /* 木の板らしい形 */
+    border: 8px solid #b88d59;
+    border-radius: 22px 28px 20px 25px;
+
+    /* 木の縁と立体感 */
     box-shadow:
-        0 7px 0 #795b39,
-        inset 0 0 0 3px #f8e9c7;
+        inset 0 0 0 3px #f8e9c9,
+        inset 0 0 12px #a77b4533,
+        0 7px 0 #947047,
+        0 12px 18px #51442c33;
 }
 
 h1::before {
-    content: "🍃　";
+    content: "❧";
+    color: #71834d;
+    margin-right: 15px;
+    font-size: .8em;
 }
 
 h1::after {
-    content: "　🐦";
+    content: "❧";
+    color: #71834d;
+    margin-left: 15px;
+    font-size: .8em;
 }
 
 p {
