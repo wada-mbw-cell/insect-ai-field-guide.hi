@@ -242,13 +242,44 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* 撮影・画像選択の飾り */
-#cam::before {
-    content: "📷 ";
+/* アンティーク洋書風の操作ボタン */
+#cam,
+#pick {
+    display: inline-block;
+    position: relative;
+    padding: 18px 32px;
+    margin: 12px;
+
+    color: #40583f;
+    font-family: 'Kiwi Maru', serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    background:
+        linear-gradient(135deg, #fff8e8, #eee0bd, #fff8e8);
+
+    border: 2px solid #b99a50;
+    border-radius: 4px;
+
+    outline: 1px solid #c5a45b;
+    outline-offset: -7px;
+
+    box-shadow:
+        0 3px 0 #927849,
+        0 5px 12px rgba(40, 45, 30, 0.16);
+
+    cursor: pointer;
+    transition: 0.25s;
 }
 
-#pick::before {
-    content: "🖼️ ";
+#cam:hover,
+#pick:hover {
+    background: #fff9e9;
+    transform: translateY(-3px);
+    box-shadow:
+        0 5px 0 #927849,
+        0 8px 15px rgba(40, 45, 30, 0.2);
 }
 
 #run {
