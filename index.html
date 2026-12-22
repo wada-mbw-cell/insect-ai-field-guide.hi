@@ -504,7 +504,113 @@ footer {
         padding: 5px;
     }
 }
-    </style>
+  /* ===== 童話の森の探検マップ ===== */
+
+.storybook-map-wrap {
+    width: 100%;
+    max-width: 650px;
+    margin: 22px auto;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #e9d9b7;
+    border: 3px double #a88b55;
+    border-radius: 12px;
+    box-shadow:
+        0 5px 12px rgba(83, 67, 42, 0.18),
+        inset 0 0 12px rgba(117, 91, 52, 0.15);
+}
+
+.storybook-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.map-place {
+    cursor: pointer;
+    outline: none;
+}
+
+.map-place circle {
+    transition: transform .2s ease, fill .2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.map-place:hover circle,
+.map-place:focus circle {
+    fill: #ead9a5;
+    transform: scale(1.12);
+    stroke: #8d7040;
+    stroke-width: 3;
+}
+
+.map-place text {
+    font-family: serif;
+    font-size: 12px;
+    font-weight: bold;
+    fill: #5d573e;
+    paint-order: stroke;
+    stroke: #f4e8c9;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.garden-map {
+    margin: 45px auto;
+    padding: 25px 15px;
+    color: #5d573e;
+    background: #f5ecd6;
+    border: 3px double #b99a50;
+    box-shadow:
+        inset 0 0 15px rgba(157, 119, 73, 0.15),
+        0 5px 12px rgba(82, 72, 48, 0.12);
+}
+
+.garden-map h2 {
+    color: #526044;
+    font-family: 'Kaisei Decol', serif;
+    font-size: 23px;
+}
+
+.map-caption {
+    color: #78805b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .garden-map {
+        padding: 15px 5px;
+        margin: 30px auto;
+    }
+
+    .garden-map h2 {
+        font-size: 19px;
+    }
+
+    .storybook-map-wrap {
+        padding: 3px;
+    }
+
+    .map-place text {
+        font-size: 12px;
+    }
+}
+   /* 選択したエリアの表示 */
+.map-place.selected circle {
+    fill: #f2d78d !important;
+    stroke: #a66f36 !important;
+    stroke-width: 5px !important;
+    transform: scale(1.15);
+}
+
+.map-place.selected text {
+    fill: #754b2b;
+    font-weight: bold;
+}
+ </style>
 </head><body><main><h1>森の小さな生き物図鑑</h1>
 <p>🌼 森のなかで出会った、小さな命を集めよう 🌼</p><label>🌱 森で見つけたもの： <select id="mode" style="font-size:18px;padding:8px"><option value="insect">昆虫</option><option value="plant">植物</option></select></label><button id="cam" disabled>📷 森のなかで写真を撮る</button><button id="pick" disabled>	🖼️ アルバムから選ぶ</button><input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="file" type="file" accept="image/*" hidden><p id="status">AIモデルを読み込み中…</p><canvas id="view" hidden></canvas><label id="autoLabel"><input type="checkbox" id="auto" checked> 昆虫の自動検出・切り抜き</label><button id="run" disabled>✨ この子の名前を調べる</button><div id="cropBox" hidden><p>AIに入力した切り抜き画像</p><canvas id="crop"></canvas></div><div id="results"></div><section id="stampBook"><h2>昆虫スタンプ帳</h2><p id="stampCount"></p><div id="stampGrid"></div><p id="stampNotice" role="status" aria-live="polite"></p><small>森で出会った小さな仲間たちを集めよう。</small><div style="text-align:right;margin-top:8px"><button type="button" id="stampReset" title="スタンプ帳の管理">⚙</button></div></section><footer>植物の食用・毒性の判断には使用しないでください。画像は端末内で解析します。和名検索時のみ学名をWikidataに送信します。推定スコアは正解率ではありません。<p>モデル：<a href="https://huggingface.co/Genius-Society/insecta">Genius-Society / insecta (MIT)</a> ／ <a href="https://huggingface.co/cpoisson/plantnet300k-mobilenetv3-small">PlantNet MobileNetV3 (OpenRAIL)</a> ／ 園芸名：主要種の対応表（登録種のみ） ／ 和名：<a href="https://www.wikidata.org/">Wikidata</a></p></footer><!-- MOEGI 園内マップ -->
 <!-- MOEGI 森の探検マップ -->
@@ -920,4 +1026,59 @@ $('file').onchange = load;
 $('run').onclick = analyze;
 
 // AIの初期化
-init();</script></body></html>
+init();</script>
+<script>
+(() => {
+  const areaNames = {
+    meadow: 'メドウガーデン',
+    gravel: 'グラベルガーデン',
+    mixed: 'ミックスボーダー',
+    roses: 'ロージズ',
+    cottage: 'コテージガーデン',
+    woodland: 'ウッドランドガーデン',
+    wildflowers: 'ワイルドフラワーズ',
+    merry: 'メリーゴーランド',
+    stream: 'ストリームサイドガーデン'
+  };
+
+  window.selectedGardenArea = '';
+
+  const map = document.querySelector('.storybook-map');
+  if (!map) return;
+
+  const message = document.createElement('p');
+  message.id = 'selected-garden-area';
+  message.textContent = '🌿 地図から探検する場所を選んでね';
+  message.style.cssText =
+    'margin:12px auto;padding:12px;background:#eee4c9;border:1px solid #b99a68;border-radius:8px;color:#5d573e;font-family:serif;';
+
+  map.parentElement.after(message);
+
+  function selectArea(place) {
+    const area = place.dataset.area;
+    if (!areaNames[area]) return;
+
+    window.selectedGardenArea = area;
+   window.selectedGardenAreaName = areaNames[area];
+
+    map.querySelectorAll('.map-place').forEach(item => {
+      item.classList.remove('selected');
+    });
+
+    place.classList.add('selected');
+    message.textContent = '📍 選択中の場所：' + areaNames[area];
+  }
+
+  map.querySelectorAll('.map-place').forEach(place => {
+    place.addEventListener('click', () => selectArea(place));
+
+    place.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectArea(place);
+      }
+    });
+  });
+})();
+</script>
+</body></html>
