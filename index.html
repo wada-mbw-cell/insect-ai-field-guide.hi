@@ -1,7 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森の小さな生き物図鑑</title><script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>\
  <style>
 @import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Kiwi+Maru:wght@400;500&display=swap');
-
 * {
     box-sizing: border-box;
 }
@@ -728,17 +727,22 @@ footer {
 
  /* 画面移動メニュー */
 .quick-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
-  max-width: 850px;
+  width: 100%;
+  max-width: 900px;
   margin: 0 auto 30px;
-  padding: 12px;
-  background: #eee4ce;
+  padding: 12px 16px;
+  background: #e9dfc9;
   border: 1px solid #b99d69;
-  border-radius: 12px;
-  box-shadow: 0 3px 8px #6b543322;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 10px #59483233;
+}
 }
 
 .nav-item {
@@ -758,10 +762,20 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .quick-nav {
-    gap: 8px;
-    padding: 9px;
-  }
+   .quick-nav {
+  gap: 5px;
+  padding: 8px 5px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.nav-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 10px 12px;
+}
 
   .nav-item {
     flex: 1 1 42%;
