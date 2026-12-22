@@ -1253,4 +1253,36 @@ init();</script>
   });
 })();
 </script>
+
+ <script>
+(() => {
+  const toggle = document.getElementById('menu-toggle');
+  const panel = document.getElementById('menu-panel');
+  const close = document.getElementById('menu-close');
+
+  // メニューを開く
+  toggle.addEventListener('click', () => {
+    panel.hidden = false;
+  });
+
+  // メニューを閉じる
+  close.addEventListener('click', () => {
+    panel.hidden = true;
+  });
+
+  // メニューの外側を押しても閉じる
+  panel.addEventListener('click', (event) => {
+    if (event.target === panel) {
+      panel.hidden = true;
+    }
+  });
+
+  // メニュー項目を押したら閉じる
+  panel.querySelectorAll('.menu-item').forEach(item => {
+    item.addEventListener('click', () => {
+      panel.hidden = true;
+    });
+  });
+})();
+</script>
 </body></html>
