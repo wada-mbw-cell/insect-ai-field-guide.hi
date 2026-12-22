@@ -651,12 +651,12 @@ function awardStamp(top){$('stampNotice').textContent='';if(mode!=='insect'||!to
 $('stampReset').addEventListener('click',()=>{if(busy)return;if(!confirm('獲得したスタンプをすべてリセットしますか？\nこの操作は元に戻せません。'))return;try{localStorage.removeItem(stampKey);}catch(e){$('stampNotice').textContent='保存データを削除できませんでした。';return;}earned={};renderStamps();$('stampNotice').textContent='スタンプをリセットしました。';});
 renderStamps();if(!storageOK)$('stampNotice').textContent='保存領域を利用できません。履歴が残らない場合があります。';
 
-$('cam').onclick=()=>$('camera').click();$('pick').onclick=()=>$('file').click();$('camera').onchange=$('file').onchange=load;$('run').onclick=analyze;init();
 // ===== マイ図鑑：IndexedDB =====
 
-const bookDBRequest = indexedDB.open('InsectFieldGuide', 1);
+let bookDB = null;
+let bookImageUrls = [];
 
-let bookDB;
+const bookDBRequest = indexedDB.open('InsectFieldGuide', 1);
 
 bookDBRequest.onupgradeneeded = (event) => {
   const db = event.target.result;
@@ -680,6 +680,11 @@ bookDBRequest.onerror = () => {
 
 // 虫を登録
 function addToMyBook(insect) {
+  if (!bookDB) {
+    alert('マイ図鑑の準備ができていません。');
+    return;
+  }
+
   const transaction = bookDB.transaction('insects', 'readwrite');
   transaction.objectStore('insects').add(insect);
 
@@ -693,11 +698,18 @@ function addToMyBook(insect) {
   };
 }
 
-// 図鑑を表示
+// マイ図鑑を表示
 function renderMyBook() {
   if (!bookDB) return;
 
   const list = $('my-book-list');
+
+  // 前回表示した画像URLを解放
+  bookImageUrls.forEach((imageUrl) => {
+    URL.revokeObjectURL(imageUrl);
+  });
+  bookImageUrls = [];
+
   list.replaceChildren();
 
   const transaction = bookDB.transaction('insects', 'readonly');
@@ -718,7 +730,11 @@ function renderMyBook() {
       card.className = 'insect-card';
 
       const img = document.createElement('img');
-      img.src = URL.createObjectURL(insect.image);
+      const imageUrl = URL.createObjectURL(insect.image);
+
+      bookImageUrls.push(imageUrl);
+
+      img.src = imageUrl;
       img.alt = insect.name;
 
       const name = document.createElement('h3');
@@ -734,15 +750,37 @@ function renderMyBook() {
         if (!confirm('この虫を図鑑から削除しますか？')) return;
 
         const tx = bookDB.transaction('insects', 'readwrite');
+
         tx.objectStore('insects').delete(insect.id);
-        tx.oncomplete = renderMyBook;
+
+        tx.oncomplete = () => {
+          renderMyBook();
+        };
+
+        tx.onerror = () => {
+          alert('削除できませんでした。');
+        };
       };
 
       card.append(img, name, date, remove);
       list.append(card);
     });
   };
-}
-  } catch (e) {    alert('保存できませんでした。'); }}
 
-renderMyBook();</script></body></html>
+  request.onerror = () => {
+    alert('マイ図鑑を読み込めませんでした。');
+  };
+}
+
+// ===== ボタンの動作 =====
+
+$('cam').onclick = () => $('camera').click();
+$('pick').onclick = () => $('file').click();
+
+$('camera').onchange = load;
+$('file').onchange = load;
+
+$('run').onclick = analyze;
+
+// AIの初期化
+init();</script></body></html>
