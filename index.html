@@ -250,12 +250,36 @@ label {
     border: 2px dashed #a7ae7b;
     border-radius: 12px;    }
 
-canvas {
-    max-width: 100%;
+/* 撮影した写真の表示サイズ */
+#view {
+    display: block;
+    width: 100%;
+    max-width: 420px;
     height: auto;
+    margin: 20px auto;
     border: 5px solid #b99a69;
     border-radius: 12px;
     background: #fff9e9;
+    box-shadow:
+        0 4px 12px rgba(82, 72, 48, 0.18),
+        inset 0 0 0 2px #fff4dc;
+}
+
+/* AI解析用の切り抜き画像 */
+#crop {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid #b99a69;
+    border-radius: 10px;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    #view {
+        width: 78%;
+        max-width: 300px;
+        margin: 18px auto;
+    }
 }
 
 #autoLabel {
