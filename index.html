@@ -14,17 +14,11 @@ body {
     background-color: #46513b;
     background-image:
         radial-gradient(ellipse at center,   rgba(119, 132, 91, 0.22),   transparent 75%  ),
-        repeating-linear-gradient(    45deg,
-            transparent 0px,
-            transparent 18px,
-            rgba(235, 224, 185, 0.025) 19px,
-            transparent 20px
+        repeating-linear-gradient(    45deg,    transparent 0px,         transparent 18px,
+            rgba(235, 224, 185, 0.025) 19px,    transparent 20px
         );
 
-    background-attachment: fixed;
-    overflow-x: hidden;
- position: relative;
-}
+    background-attachment: fixed;    overflow-x: hidden; position: relative;}
 
   /* 画面全体を囲むアンティークゴールドの額縁 */
 body::before {
@@ -33,19 +27,11 @@ body::before {
     inset: 15px;
     border: 4px double #c5a45b;
     outline: 1px solid rgba(197, 164, 91, 0.65);
-    outline-offset: 5px;
-    pointer-events: none;
-    z-index: 9999;
-}
+    outline-offset: 5px;    pointer-events: none;    z-index: 9999;}
 
 
   /* 四隅の繊細な金色装飾 */
-body::after {
-    content: "";
-    position: absolute;
-    inset: 15px;
-    pointer-events: none;
-    z-index: 20;
+body::after {    content: "";    position: absolute;    inset: 15px;    pointer-events: none;    z-index: 20;
 
     background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c5a45b' stroke-width='1.8'%3E%3Cpath d='M5 75 V5 H75 M5 35 Q35 35 35 5 M5 18 Q18 18 18 5 M12 12 Q35 35 55 12 Q35 55 12 35'/%3E%3C/svg%3E"),
@@ -77,8 +63,7 @@ main {
             transparent 0px,
             rgba(133, 107, 72, 0.025) 1px,
             transparent 2px,
-            transparent 5px
-        );
+            transparent 5px   );
 
     background-blend-mode: multiply, normal;
 
@@ -89,41 +74,33 @@ box-shadow:
     inset 0 0 0 2px #fff4dc,
     inset 0 0 12px rgba(157, 119, 73, 0.12),
     0 4px 0 #a8885e,
-    0 8px 15px rgba(82, 72, 48, 0.16);
-}
-  main::before {
-    content: "";
+    0 8px 15px rgba(82, 72, 48, 0.16);}
+  
+  main::before {   content: "";
     position: absolute;
     inset: 13px;
     border: 1px solid rgba(157,125,76,0.55);
-    pointer-events: none;
-}
+    pointer-events: none;}
 
-main::after {
-    content: "❧";
+main::after {   content: "❧";
     position: absolute;
     top: 12px;
     right: 22px;
     color: #a58a5b;
     font-size: 25px;
-    pointer-events: none;
-}
+    pointer-events: none;}
 
   /* 古い紙の繊維と質感 */
-main {
-    background-color: #eee2c5;
+main {    background-color: #eee2c5;
     background-image:
         url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E"),
         radial-gradient(ellipse at 20% 20%, #f8f0dc, transparent 70%),
         radial-gradient(ellipse at 80% 85%, #d8c59f, transparent 75%);
-    background-blend-mode: multiply, normal, normal;
-}
+    background-blend-mode: multiply, normal, normal;   }
 
-h1 {
-    position: relative;
+h1 {  position: relative;
     display: block;
-    margin: 20px auto 30px;
-    padding: 30px 15px;
+    margin: 20px auto 30px;   padding: 30px 15px;
 
     color: #526044;
     font-family: 'Kaisei Decol', serif;
@@ -140,21 +117,17 @@ h1 {
             transparent 12px,
             rgba(154, 112, 65, 0.055) 13px,
             transparent 15px,
-            transparent 28px
-        ),
+            transparent 28px   ),
         repeating-linear-gradient(
             2deg,
             transparent 0px,
             rgba(255, 255, 255, 0.16) 2px,
             transparent 5px,
-            transparent 19px
-        ),
-        linear-gradient(
-            180deg,
+            transparent 19px       ),
+        linear-gradient(      180deg,
             #f7e8c9 0%,
             #efdbb5 45%,
-            #f5e3c1 100%
-        );
+            #f5e3c1 100%        );
 
     border: 5px double #b99a50;
 border-radius: 0;
@@ -170,17 +143,10 @@ border-radius: 0;
 
 h1::before {
     content: "❧";
-    color: #71834d;
-    margin-right: 15px;
-    font-size: .8em;
-}
+    color: #71834d;    margin-right: 15px;    font-size: .8em; }
 
 h1::after {
-    content: "❧";
-    color: #71834d;
-    margin-left: 15px;
-    font-size: .8em;
-}
+    content: "❧";    color: #71834d;    margin-left: 15px;   font-size: .8em;   }
 
 p {
     line-height: 1.9;
@@ -188,19 +154,14 @@ p {
 
 /* 説明文 */
 main > p {
-    color: #66583b;
-    font-size: 16px;
+    color: #66583b;    font-size: 16px;
 }
 
 /* 撮影・画像選択ボタン */
-button {
-    position: relative;
-    margin: 12px 7px;
-    padding: 17px 25px;
+button {    position: relative;
+    margin: 12px 7px;    padding: 17px 25px;
     min-width: 190px;
-    color: #63472c;
-    font-family: 'Kaisei Decol', serif;
-    font-size: 17px;
+    color: #63472c;     font-family: 'Kaisei Decol', serif;      font-size: 17px;
     font-weight: 700;
     background:
         repeating-linear-gradient(
@@ -215,18 +176,15 @@ button {
         0 6px 0 #785737,
         inset 0 0 0 2px #f8e8c8;
     cursor: pointer;
-    transition: transform .2s, filter .2s;
-}
+    transition: transform .2s, filter .2s;     }
 
 button:hover:not(:disabled) {
     transform: translateY(-4px);
-    filter: brightness(1.08);
-}
+    filter: brightness(1.08);    }
 
 button:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 2px 0 #785737;
-}
+    box-shadow: 0 2px 0 #785737;     }
 
 button:disabled {
     opacity: .55;
@@ -242,9 +200,7 @@ button:disabled {
     margin: 12px;
 
     color: #40583f;
-    font-family: 'Kiwi Maru', serif;
-    font-size: 19px;
-    font-weight: 600;
+    font-family: 'Kiwi Maru', serif;    font-size: 19px;    font-weight: 600;
     letter-spacing: 1.5px;
 
     background:
@@ -277,32 +233,22 @@ button:disabled {
     background: linear-gradient(135deg, #a5b77c, #718b58);
     color: #fffbea;
     border-color: #63794b;
-    box-shadow: 0 6px 0 #52643d;
-}
+    box-shadow: 0 6px 0 #52643d;    }
 
-select {
-    padding: 10px 15px;
-    color: #536440;
-    font-family: inherit;
+select {  padding: 10px 15px;
+    color: #536440;     font-family: inherit;
     background: #fff9e9;
-    border: 2px solid #b99a69;
-    border-radius: 10px;
-}
+    border: 2px solid #b99a69;     border-radius: 10px;     }
 
 label {
     display: inline-block;
-    margin: 10px 5px;
-}
+    margin: 10px 5px;    }
 
-#status {
-    max-width: 550px;
-    margin: 25px auto;
-    padding: 14px;
-    color: #536442;
-    background: #edf0d9;
+#status {  max-width: 550px;
+    margin: 25px auto;    padding: 14px;
+    color: #536442;     background: #edf0d9;
     border: 2px dashed #a7ae7b;
-    border-radius: 12px;
-}
+    border-radius: 12px;    }
 
 canvas {
     max-width: 100%;
@@ -449,8 +395,7 @@ a {
 }
 
 footer {
-    margin-top: 35px;
-    padding-top: 18px;
+    margin-top: 35px;    padding-top: 18px;
     color: #78805b;
     border-top: 1px dashed #b9a477;
     font-size: 13px;
@@ -462,8 +407,7 @@ footer {
     }
 
     main {
-        margin: 15px auto;
-        padding: 25px 12px;
+        margin: 15px auto;     padding: 25px 12px;
     }
 
     h1 {
@@ -472,8 +416,7 @@ footer {
     }
 
     button {
-        width: 90%;
-        max-width: 300px;
+        width: 90%;        max-width: 300px;
     }
 }
 
@@ -486,21 +429,17 @@ footer {
     }
 
     main {
-        width: 100%;
-        max-width: 100%;
+        width: 100%;        max-width: 100%;
         box-sizing: border-box;
-        margin: 20px auto;
-        padding: 28px 14px;
+        margin: 20px auto;        padding: 28px 14px;
     }
 
     #cam,
     #pick {
         display: block;
-        width: 100%;
-        max-width: 340px;
+        width: 100%;      max-width: 340px;
         box-sizing: border-box;
-        margin: 14px auto;
-        padding: 15px 8px;
+        margin: 14px auto;   padding: 15px 8px;
         font-size: 15px;
     }
 
@@ -508,10 +447,8 @@ footer {
         inset: 10px;
     }
 
-    body::after {
-        inset: 10px;
-        background-size: 65px 65px;
-    }
+    body::after {  inset: 10px;
+        background-size: 65px 65px;     }
 
 }
 
