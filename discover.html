@@ -1,1 +1,1335 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森の小さな生き物図鑑</title><script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>\
+ <style>
+@import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Kiwi+Maru:wght@400;500&display=swap');
+* {
+    box-sizing: border-box;
+}
+  
+body {
+    margin: 0;
+    padding: 35px 15px 60px;
+    min-height: 100vh;
+    margin: 0;   padding: 35px 15px 60px;  min-height: 100vh;
 
+    color: #594b38;  font-family: 'Kiwi Maru', serif;   text-align: center;
+
+    background-color: #46513b;
+    background-image:
+        radial-gradient(ellipse at center,   rgba(119, 132, 91, 0.22),   transparent 75%  ),
+        repeating-linear-gradient(    45deg,    transparent 0px,         transparent 18px,
+            rgba(235, 224, 185, 0.025) 19px,    transparent 20px
+        );
+
+    background-attachment: fixed;    overflow-x: hidden; position: relative;}
+
+  /* 画面全体を囲むアンティークゴールドの額縁 */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 4px double #c5a45b;
+    outline: 1px solid rgba(197, 164, 91, 0.65);
+    outline-offset: 5px;    pointer-events: none;    z-index: 9999;}
+
+
+  /* 四隅の繊細な金色装飾 */
+body::after {    content: "";    position: absolute;    inset: 15px;    pointer-events: none;    z-index: 20;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c5a45b' stroke-width='1.8'%3E%3Cpath d='M5 75 V5 H75 M5 35 Q35 35 35 5 M5 18 Q18 18 18 5 M12 12 Q35 35 55 12 Q35 55 12 35'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c5a45b' stroke-width='1.8'%3E%3Cpath d='M95 75 V5 H25 M95 35 Q65 35 65 5 M95 18 Q82 18 82 5 M88 12 Q65 35 45 12 Q65 55 88 35'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c5a45b' stroke-width='1.8'%3E%3Cpath d='M5 25 V95 H75 M5 65 Q35 65 35 95 M5 82 Q18 82 18 95 M12 88 Q35 65 55 88 Q35 45 12 65'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c5a45b' stroke-width='1.8'%3E%3Cpath d='M95 25 V95 H25 M95 65 Q65 65 65 95 M95 82 Q82 82 82 95 M88 88 Q65 65 45 88 Q65 45 88 65'/%3E%3C/svg%3E");
+
+    background-size: 100px 100px;
+    background-position:
+        left top,
+        right top,
+        left bottom,
+        right bottom;
+    background-repeat: no-repeat;
+}
+    
+
+main {
+    position: relative;
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 45px 30px;
+
+    background-color: #f2e8d2;
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.16'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(
+            92deg,
+            transparent 0px,
+            rgba(133, 107, 72, 0.025) 1px,
+            transparent 2px,
+            transparent 5px   );
+
+    background-blend-mode: multiply, normal;
+
+    border: 7px solid #c5a477;
+border-radius: 18px 23px 20px 17px;
+
+box-shadow:
+    inset 0 0 0 2px #fff4dc,
+    inset 0 0 12px rgba(157, 119, 73, 0.12),
+    0 4px 0 #a8885e,
+    0 8px 15px rgba(82, 72, 48, 0.16);}
+  
+  main::before {   content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid rgba(157,125,76,0.55);
+    pointer-events: none;}
+
+main::after {   content: "";
+    position: absolute;
+    top: 12px;
+    right: 22px;
+    color: #a58a5b;
+    font-size: 25px;
+    pointer-events: none;}
+
+  /* 古い紙の繊維と質感 */
+main {    background-color: #eee2c5;
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 20% 20%, #f8f0dc, transparent 70%),
+        radial-gradient(ellipse at 80% 85%, #d8c59f, transparent 75%);
+    background-blend-mode: multiply, normal, normal;   }
+
+h1 {  position: relative;
+    display: block;
+    margin: 20px auto 30px;   padding: 30px 15px;
+
+    color: #526044;
+    font-family: 'Kaisei Decol', serif;
+    font-size: clamp(25px, 5vw, 39px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.5;
+
+    /* 淡く繊細な木目 */
+    background:
+        repeating-linear-gradient(
+            178deg,
+            transparent 0px,
+            transparent 12px,
+            rgba(154, 112, 65, 0.055) 13px,
+            transparent 15px,
+            transparent 28px   ),
+        repeating-linear-gradient(
+            2deg,
+            transparent 0px,
+            rgba(255, 255, 255, 0.16) 2px,
+            transparent 5px,
+            transparent 19px       ),
+        linear-gradient(      180deg,
+            #f7e8c9 0%,
+            #efdbb5 45%,
+            #f5e3c1 100%        );
+
+    border: 5px double #b99a50;
+border-radius: 0;
+    
+
+    box-shadow:
+    inset 0 0 0 3px #f2e8d2,
+    inset 0 0 0 4px #c5a45b,
+    0 0 0 4px #344c42,
+    0 0 0 5px #b99a50,
+    0 8px 22px rgba(30, 35, 25, 0.25);
+}
+
+h1::before {
+    content: "";
+    color: #71834d;    margin-right: 15px;    font-size: .8em; }
+
+h1::after {
+    content: "";    color: #71834d;    margin-left: 15px;   font-size: .8em;   }
+
+p {
+    line-height: 1.9;
+}
+
+/* 説明文 */
+main > p {
+    color: #66583b;    font-size: 16px;
+}
+
+/* 撮影・画像選択ボタン */
+button {    position: relative;
+    margin: 12px 7px;    padding: 17px 25px;
+    min-width: 190px;
+    color: #63472c;     font-family: 'Kaisei Decol', serif;      font-size: 17px;
+    font-weight: 700;
+    background:
+        repeating-linear-gradient(
+            175deg,
+            #e9c995 0px,
+            #f5dfb5 8px,
+            #d9b27e 16px
+        );
+    border: 5px ridge #a77b49;
+    border-radius: 45px;
+    box-shadow:
+        0 6px 0 #785737,
+        inset 0 0 0 2px #f8e8c8;
+    cursor: pointer;
+    transition: transform .2s, filter .2s;     }
+
+button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    filter: brightness(1.08);    }
+
+button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #785737;     }
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* アンティーク洋書風の操作ボタン */
+#cam,
+#pick {
+    display: inline-block;
+    position: relative;
+    padding: 18px 32px;
+    margin: 12px;
+
+    color: #40583f;
+    font-family: 'Kiwi Maru', serif;    font-size: 19px;    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    background:
+        linear-gradient(135deg, #fff8e8, #eee0bd, #fff8e8);
+
+    border: 2px solid #b99a50;
+    border-radius: 4px;
+
+    outline: 1px solid #c5a45b;
+    outline-offset: -7px;
+
+    box-shadow:
+        0 3px 0 #927849,
+        0 5px 12px rgba(40, 45, 30, 0.16);
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#cam:hover,
+#pick:hover {
+    background: #fff9e9;
+    transform: translateY(-3px);
+    box-shadow:
+        0 5px 0 #927849,
+        0 8px 15px rgba(40, 45, 30, 0.2);
+}
+
+#run {
+    background: linear-gradient(135deg, #a5b77c, #718b58);
+    color: #fffbea;
+    border-color: #63794b;
+    box-shadow: 0 6px 0 #52643d;    }
+
+select {  padding: 10px 15px;
+    color: #536440;     font-family: inherit;
+    background: #fff9e9;
+    border: 2px solid #b99a69;     border-radius: 10px;     }
+
+label {
+    display: inline-block;
+    margin: 10px 5px;    }
+
+#status {  max-width: 550px;
+    margin: 25px auto;    padding: 14px;
+    color: #536442;     background: #edf0d9;
+    border: 2px dashed #a7ae7b;
+    border-radius: 12px;    }
+
+/* 撮影した写真の表示サイズ */
+#view {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 20px auto;
+    border: 5px solid #b99a69;
+    border-radius: 12px;
+    background: #fff9e9;
+    box-shadow:
+        0 4px 12px rgba(82, 72, 48, 0.18),
+        inset 0 0 0 2px #fff4dc;
+}
+
+/* AI解析用の切り抜き画像 */
+#crop {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid #b99a69;
+    border-radius: 10px;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    #view {
+        width: 78%;
+        max-width: 300px;
+        margin: 18px auto;
+    }
+}
+
+#autoLabel {
+    display: block;
+    color: #61724c;
+}
+
+#cropBox {
+    margin: 20px auto;
+    padding: 15px;
+    background: #f1e6c9;
+    border: 2px dashed #b99a69;
+    border-radius: 15px;
+}
+
+/* AIの解析結果 */
+#results {
+    margin: 25px auto;
+    text-align: left;
+}
+
+article {
+    margin: 16px 0;
+    padding: 20px;
+    color: #554a34;
+    background: #fff9e9;
+    border: 2px solid #d1bb91;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px #75634222;
+}
+
+progress {
+    accent-color: #81965d;
+}
+
+a {
+    color: #66804c;
+}
+
+/* 古い絵本のようなスタンプ帳 */
+#stampBook {
+    position: relative;
+    margin: 50px auto 25px;
+    padding: 35px 22px;
+    color: #665039;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 31px,
+            #b49b7525 32px
+        ),
+        #f1dfb9;
+    border: 10px double #9a7045;
+    border-radius: 12px 25px 25px 12px;
+    box-shadow:
+        0 9px 0 #765638,
+        0 15px 25px #3d513b44,
+        inset 8px 0 0 #d5bd91;
+}
+
+#stampBook::before {
+    content: "🍄　🌼　🌿";
+    display: block;
+    margin-bottom: 12px;
+    font-size: 25px;
+}
+
+#stampBook h2 {
+    color: #6a4d31;
+    font-family: 'Kaisei Decol', serif;
+    font-size: 25px;
+}
+
+#stampBook h2::before {
+    content: "📖 ";
+}
+
+#stampCount {
+    color: #81704e;
+}
+
+#stampGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.stampSlot {
+    min-height: 125px;
+    padding: 12px 5px;
+    background: #fff8e6;
+    border: 2px dashed #b8a078;
+    border-radius: 10px;
+}
+
+.stampSlot img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.stampSlot.locked {
+    opacity: .5;
+    background: #e2dac5;
+}
+
+.stampSlot.locked img {
+    filter: grayscale(1);
+}
+
+.stampSlot small {
+    display: block;
+    margin-top: 7px;
+    color: #68583e;
+}
+
+.stampSlot.fresh {
+    animation: stampIn .6s ease;
+}
+
+@keyframes stampIn {
+    0% { transform: scale(.5) rotate(-12deg); }
+    70% { transform: scale(1.1) rotate(4deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+#stampNotice {
+    color: #78834d;
+}
+
+#stampReset {
+    min-width: auto;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 35px;    padding-top: 18px;
+    color: #78805b;
+    border-top: 1px dashed #b9a477;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 8px 40px;
+    }
+
+    main {
+        margin: 15px auto;     padding: 25px 12px;
+    }
+
+    h1 {
+        padding: 20px 8px;
+        letter-spacing: 1px;
+    }
+
+    button {
+        width: 90%;        max-width: 300px;
+    }
+}
+
+/* スマートフォン表示の調整 */
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 25px 24px 40px;
+        box-sizing: border-box;
+    }
+
+    main {
+        width: 100%;        max-width: 100%;
+        box-sizing: border-box;
+        margin: 20px auto;        padding: 28px 14px;
+    }
+
+    #cam,
+    #pick {
+        display: block;
+        width: 100%;      max-width: 340px;
+        box-sizing: border-box;
+        margin: 14px auto;   padding: 15px 8px;
+        font-size: 15px;
+    }
+
+    body::before {
+        inset: 10px;
+    }
+
+    body::after {  inset: 10px;
+        background-size: 65px 65px;     }
+
+}
+/* ===== MOEGI 森の探検マップ ===== */
+</section>
+.garden-map {
+    margin: 45px auto;
+    padding: 25px 15px;
+    color: #5d573e;
+    background: #f5ecd6;
+    border: 3px double #b99a50;
+    box-shadow:
+        inset 0 0 15px rgba(157, 119, 73, 0.15),
+        0 5px 12px rgba(82, 72, 48, 0.12);
+}
+
+.garden-map h2 {
+    color: #526044;
+    font-family: 'Kaisei Decol', serif;
+    font-size: 23px;
+}
+
+.garden-map-frame {
+    margin: 25px auto;
+    padding: 12px;
+    max-width: 100%;
+    background: #fff9e9;
+    border: 5px ridge #b99a50;
+    box-shadow: 0 5px 12px #75634233;
+}
+
+.garden-map-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.map-caption {
+    color: #78805b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .garden-map {
+        padding: 18px 8px;
+        margin: 30px auto;
+    }
+
+    .garden-map h2 {
+        font-size: 19px;
+    }
+
+    .garden-map-frame {
+        padding: 5px;
+    }
+}
+  /* ===== 童話の森の探検マップ ===== */
+
+.storybook-map-wrap {
+    width: 100%;
+    max-width: 650px;
+    margin: 22px auto;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #e9d9b7;
+    border: 3px double #a88b55;
+    border-radius: 12px;
+    box-shadow:
+        0 5px 12px rgba(83, 67, 42, 0.18),
+        inset 0 0 12px rgba(117, 91, 52, 0.15);
+}
+
+.storybook-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.map-place {
+    cursor: pointer;
+    outline: none;
+}
+
+.map-place circle {
+    transition: transform .2s ease, fill .2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.map-place:hover circle,
+.map-place:focus circle {
+    fill: #ead9a5;
+    transform: scale(1.12);
+    stroke: #8d7040;
+    stroke-width: 3;
+}
+
+.map-place text {
+    font-family: serif;
+    font-size: 12px;
+    font-weight: bold;
+    fill: #5d573e;
+    paint-order: stroke;
+    stroke: #f4e8c9;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.garden-map {
+    margin: 45px auto;
+    padding: 25px 15px;
+    color: #5d573e;
+    background: #f5ecd6;
+    border: 3px double #b99a50;
+    box-shadow:
+        inset 0 0 15px rgba(157, 119, 73, 0.15),
+        0 5px 12px rgba(82, 72, 48, 0.12);
+}
+
+.garden-map h2 {
+    color: #526044;
+    font-family: 'Kaisei Decol', serif;
+    font-size: 23px;
+}
+
+.map-caption {
+    color: #78805b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .garden-map {
+        padding: 15px 5px;
+        margin: 30px auto;
+    }
+
+    .garden-map h2 {
+        font-size: 19px;
+    }
+
+    .storybook-map-wrap {
+        padding: 3px;
+    }
+
+    .map-place text {
+        font-size: 12px;
+    }
+}
+   /* 選択したエリアの表示 */
+.map-place.selected circle {
+    fill: #f2d78d !important;
+    stroke: #a66f36 !important;
+    stroke-width: 5px !important;
+    transform: scale(1.15);
+}
+
+.map-place.selected text {
+    fill: #754b2b;
+    font-weight: bold;
+}
+  /* ハンバーガーメニュー */
+.menu-toggle {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 1001;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #b99a68;
+  border-radius: 8px;
+  background: #f5ecd8;
+  color: #5d573e;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px #30271955;
+}
+
+/* メニューの背景 */
+.menu-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  background: #1d2b20aa;
+}
+
+.menu-panel[hidden] {
+  display: none;
+}
+
+/* メニュー本体 */
+.menu-inner {
+  position: relative;
+  width: min(300px, 82vw);
+  height: 100%;
+  box-sizing: border-box;
+  padding: 65px 22px 30px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f5ecd8,
+      #f5ecd8 3px,
+      #eee2c9 4px
+    );
+  border-left: 5px double #b99a68;
+  box-shadow: -5px 0 18px #0005;
+}
+
+.menu-inner h2 {
+  margin: 0 0 28px;
+  padding-bottom: 14px;
+  text-align: center;
+  color: #62583e;
+  font-family: serif;
+  border-bottom: 1px solid #b99a68;
+}
+
+.menu-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  color: #62583e;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  padding: 15px 12px;
+  border: 1px solid #b99a68;
+  border-radius: 7px;
+  background: #fffaf0;
+  color: #5d573e;
+  font-family: serif;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 4px #77664422;
+}
+
+.menu-item:hover {
+  background: #e9dfc5;
+}
+
+ /* 画面移動メニュー */
+.quick-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 30px;
+  padding: 12px 16px;
+  background: #e9dfc9;
+  border: 1px solid #b99d69;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 10px #59483233;
+}
+}
+
+.nav-item {
+  flex: 1 1 150px;
+  padding: 12px 10px;
+  background: #faf4e5;
+  color: #594832;
+  border: 1px solid #b99d69;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: #e4d5b5;
+}
+
+@media (max-width: 480px) {
+   .quick-nav {
+  gap: 5px;
+  padding: 8px 5px;
+  overflow-x: auto;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.nav-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 10px 12px;
+}
+
+  .nav-item {
+    flex: 1 1 42%;
+    font-size: 12px;
+    padding: 11px 5px;
+  }
+}
+ </style>
+
+</head>
+<body>
+
+<!-- ハンバーガーメニュー -->
+<!-- 画面移動メニュー -->
+<nav class="quick-nav">
+  <button class="nav-item" data-target="insect-section">🐞 虫を調べる</button>
+  <button class="nav-item" data-target="my-book">📖 わたしの図鑑</button>
+  <button class="nav-item" data-target="garden-map">🌿 ガーデンマップ</button>
+  <button class="nav-item" data-target="plant-section">🌸 植物を調べる</button>
+</nav>
+
+<main>
+ <section id="insect-page" class="app-page">
+ <h1 id="insect-section">萌木の村の小さないきもの図鑑</h1>
+<p>🌼 森のなかで出会った、小さな命を集めよう 🌼</p><label>🌱 森で見つけたもの： <select id="mode" style="font-size:18px;padding:8px"><option value="insect">昆虫</option><option value="plant">植物</option></select></label><button id="cam" disabled>📷 森のなかで写真を撮る</button><button id="pick" disabled>	🖼️ アルバムから選ぶ</button><input id="camera" type="file" accept="image/*" capture="environment" hidden><input id="file" type="file" accept="image/*" hidden><p id="status">AIモデルを読み込み中…</p><canvas id="view" hidden></canvas><label id="autoLabel"><input type="checkbox" id="auto" checked> 昆虫の自動検出・切り抜き</label><button id="run" disabled>✨ この子の名前を調べる</button><div id="cropBox" hidden><p>AIに入力した切り抜き画像</p><canvas id="crop"></canvas></div><div id="results"></div><section id="stampBook"><h2>昆虫スタンプ帳</h2><p id="stampCount"></p><div id="stampGrid"></div><p id="stampNotice" role="status" aria-live="polite"></p><small>森で出会った小さな仲間たちを集めよう。</small><div style="text-align:right;margin-top:8px"><button type="button" id="stampReset" title="スタンプ帳の管理">⚙</button></div></section><footer>植物の食用・毒性の判断には使用しないでください。画像は端末内で解析します。和名検索時のみ学名をWikidataに送信します。推定スコアは正解率ではありません。<p>モデル：<a href="https://huggingface.co/Genius-Society/insecta">Genius-Society / insecta (MIT)</a> ／ <a href="https://huggingface.co/cpoisson/plantnet300k-mobilenetv3-small">PlantNet MobileNetV3 (OpenRAIL)</a> ／ 園芸名：主要種の対応表（登録種のみ） ／ 和名：<a href="https://www.wikidata.org/">Wikidata</a></p></footer><!-- MOEGI 園内マップ -->
+<!-- MOEGI 森の探検マップ -->
+  <section id="map-page" class="app-page">
+<section id="garden-map" class="garden-map">
+  <h2>🌿 MOEGI 森の探検マップ</h2>
+  <p>地図をたどって、森の小さな生き物たちを探そう。</p>
+
+  <div class="storybook-map-wrap">
+    <svg class="storybook-map" viewBox="0 0 700 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOEGI 森の探検マップ">
+
+      <defs>
+        <pattern id="paperTexture" width="35" height="35" patternUnits="userSpaceOnUse">
+          <circle cx="5" cy="8" r="1" fill="#9c835c" opacity=".13"/>
+          <circle cx="24" cy="27" r="1.2" fill="#9c835c" opacity=".12"/>
+        </pattern>
+      </defs>
+
+      <rect x="8" y="8" width="684" height="544" rx="22"
+            fill="#f4e8c9" stroke="#a88b55" stroke-width="4"/>
+      <rect x="17" y="17" width="666" height="526" rx="17"
+            fill="url(#paperTexture)" stroke="#c5aa72" stroke-width="1.5"/>
+
+      <!-- 小川 -->
+      <path d="M35 390 C130 340 155 450 260 405 S400 350 480 405 S590 465 665 400"
+            fill="none" stroke="#9bb9ad" stroke-width="28" opacity=".65"/>
+      <path d="M35 390 C130 340 155 450 260 405 S400 350 480 405 S590 465 665 400"
+            fill="none" stroke="#d5e1ce" stroke-width="3" stroke-dasharray="8 9"/>
+
+      <!-- 探検の道 -->
+      <path d="M90 270 C145 215 190 300 255 255 S365 180 420 250 S535 300 610 220"
+            fill="none" stroke="#b89a66" stroke-width="8"
+            stroke-linecap="round" stroke-dasharray="3 13"/>
+
+      <path d="M100 270 C160 350 220 330 280 300 S390 330 440 270 S540 220 610 220"
+            fill="none" stroke="#b89a66" stroke-width="5"
+            stroke-linecap="round" stroke-dasharray="3 12"/>
+
+      <!-- 木の飾り -->
+      <g fill="#788766" stroke="#596b4d" stroke-width="2">
+        <circle cx="65" cy="100" r="29"/>
+        <circle cx="90" cy="85" r="25"/>
+        <circle cx="115" cy="105" r="28"/>
+        <circle cx="610" cy="90" r="30"/>
+        <circle cx="640" cy="110" r="25"/>
+        <circle cx="580" cy="115" r="24"/>
+        <circle cx="75" cy="475" r="30"/>
+        <circle cx="105" cy="490" r="25"/>
+        <circle cx="620" cy="485" r="29"/>
+        <circle cx="650" cy="465" r="24"/>
+      </g>
+
+      <!-- 花 -->
+      <g fill="#d99b91">
+        <circle cx="180" cy="85" r="6"/>
+        <circle cx="190" cy="78" r="6"/>
+        <circle cx="200" cy="85" r="6"/>
+        <circle cx="190" cy="94" r="6"/>
+      </g>
+      <g fill="#e5bd68">
+        <circle cx="510" cy="480" r="6"/>
+        <circle cx="520" cy="473" r="6"/>
+        <circle cx="530" cy="480" r="6"/>
+        <circle cx="520" cy="489" r="6"/>
+      </g>
+
+      <!-- エリア -->
+      <g class="map-place" data-area="meadow" role="button" tabindex="0">
+        <circle cx="155" cy="165" r="31" fill="#d8c98d" stroke="#8d8256" stroke-width="2"/>
+        <path d="M140 170 Q155 135 170 170" fill="#8b9b69"/>
+        <text x="155" y="211" text-anchor="middle">メドウガーデン</text>
+      </g>
+
+      <g class="map-place" data-area="gravel" role="button" tabindex="0">
+        <circle cx="345" cy="105" r="31" fill="#d9c6a1" stroke="#9a805b" stroke-width="2"/>
+        <circle cx="335" cy="100" r="5" fill="#a99578"/>
+        <circle cx="350" cy="112" r="6" fill="#a99578"/>
+        <circle cx="359" cy="95" r="4" fill="#a99578"/>
+        <text x="345" y="151" text-anchor="middle">グラベルガーデン</text>
+      </g>
+
+      <g class="map-place" data-area="mixed" role="button" tabindex="0">
+        <circle cx="535" cy="175" r="31" fill="#d9c49a" stroke="#9a805b" stroke-width="2"/>
+        <path d="M520 180 Q535 145 550 180" fill="#8a9a68"/>
+        <text x="535" y="221" text-anchor="middle">ミックスボーダー</text>
+      </g>
+
+      <g class="map-place" data-area="roses" role="button" tabindex="0">
+        <circle cx="100" cy="300" r="31" fill="#e3c0ae" stroke="#a87969" stroke-width="2"/>
+        <g fill="#c77d7d">
+          <circle cx="91" cy="294" r="7"/>
+          <circle cx="105" cy="289" r="7"/>
+          <circle cx="105" cy="304" r="7"/>
+        </g>
+        <text x="100" y="346" text-anchor="middle">ロージズ</text>
+      </g>
+
+      <g class="map-place" data-area="cottage" role="button" tabindex="0">
+        <circle cx="300" cy="250" r="31" fill="#dfc69d" stroke="#9b8057" stroke-width="2"/>
+        <path d="M282 250 L300 233 L318 250 V267 H282 Z" fill="#a87959"/>
+        <path d="M288 253 H312 V267 H288 Z" fill="#f3e6c9"/>
+        <text x="300" y="296" text-anchor="middle">コテージガーデン</text>
+      </g>
+
+      <g class="map-place" data-area="woodland" role="button" tabindex="0">
+        <circle cx="580" cy="320" r="31" fill="#b9c4a0" stroke="#72815e" stroke-width="2"/>
+        <path d="M580 290 L561 325 H599 Z" fill="#637b59"/>
+        <path d="M580 300 L565 335 H595 Z" fill="#82956a"/>
+        <text x="580" y="366" text-anchor="middle">ウッドランドガーデン</text>
+      </g>
+
+      <g class="map-place" data-area="wildflowers" role="button" tabindex="0">
+        <circle cx="205" cy="455" r="31" fill="#e5d4a6" stroke="#a28b5c" stroke-width="2"/>
+        <g fill="#d69a91">
+          <circle cx="195" cy="450" r="7"/>
+          <circle cx="210" cy="444" r="7"/>
+          <circle cx="215" cy="460" r="7"/>
+        </g>
+        <text x="205" y="501" text-anchor="middle">ワイルドフラワーズ</text>
+      </g>
+
+      <g class="map-place" data-area="merry" role="button" tabindex="0">
+        <circle cx="430" cy="475" r="31" fill="#e4d0a2" stroke="#a28b5c" stroke-width="2"/>
+        <circle cx="430" cy="475" r="19" fill="none" stroke="#a87959" stroke-width="2"/>
+        <path d="M430 456 V494 M411 475 H449" stroke="#a87959" stroke-width="2"/>
+        <text x="430" y="521" text-anchor="middle">メリーゴーランド</text>
+      </g>
+
+      <g class="map-place" data-area="stream" role="button" tabindex="0">
+        <circle cx="535" cy="405" r="31" fill="#c5d6c7" stroke="#7e9b8b" stroke-width="2"/>
+        <path d="M514 402 Q525 390 536 402 T558 402" fill="none" stroke="#729d9a" stroke-width="4"/>
+        <path d="M514 414 Q525 402 536 414 T558 414" fill="none" stroke="#729d9a" stroke-width="3"/>
+        <text x="535" y="451" text-anchor="middle">ストリームサイドガーデン</text>
+      </g>
+
+      <!-- コンパス -->
+      <g transform="translate(625 270)">
+        <circle r="25" fill="#f5e8c8" stroke="#a88b55" stroke-width="2"/>
+        <path d="M0 -19 L7 0 L0 19 L-7 0 Z" fill="#8b7752"/>
+        <text x="0" y="-29" text-anchor="middle" font-size="12" fill="#786444">N</text>
+      </g>
+
+      <!-- タイトル飾り -->
+      <text x="350" y="525" text-anchor="middle"
+            font-size="12" fill="#8c7955">MOEGI NATURAL GARDENS</text>
+    </svg>
+  </div>
+
+  <p class="map-caption">🌼 森をめぐって、小さな出会いを記録しよう 🌼</p>
+</section>
+ <section id="my-book" class="my-book">
+  <h2>🌿 わたしの虫図鑑</h2>
+  <p>森で出会った小さな生き物たち</p>
+
+  <div id="my-book-list" class="my-book-list">
+    <p id="empty-message">まだ虫が登録されていません。</p>
+  </div>
+</section></main><script>
+const $=id=>document.getElementById(id), statusText=s=>$('status').textContent=s;
+const DET='https://huggingface.co/Genius-Society/insecta/resolve/main/quarrying_insect_detector.onnx';
+let classifier,detector,labels={},source=null,url=null,busy=false;
+let mode="insect", activeMode=null;
+const names={'Trifolium repens':'シロツメクサ','Trifolium pratense':'ムラサキツメクサ','Daucus carota':'ニンジン','Lactuca sativa':'レタス','Papaver rhoeas':'ヒナゲシ','Lavandula angustifolia':'コモンラベンダー','Tagetes erecta':'センジュギク','Tagetes patula':'クジャクソウ','Tagetes tenuifolia':'ホソバマリーゴールド','Coccinella septempunctata':'ナナホシテントウ','Harmonia axyridis':'ナミテントウ','Pieris rapae':'モンシロチョウ','Papilio xuthus':'ナミアゲハ','Apis mellifera':'セイヨウミツバチ','Apis cerana':'トウヨウミツバチ','Anax parthenope':'ギンヤンマ','Orthetrum albistylum':'シオカラトンボ'};
+const gardenNames = {'Tagetes erecta':'アフリカンマリーゴールド','Tagetes patula':'フレンチマリーゴールド','Tagetes tenuifolia':'レモンマリーゴールド（シグネットマリーゴールド）','Lavandula angustifolia':'イングリッシュラベンダー','Lavandula stoechas':'フレンチラベンダー','Petunia axillaris':'ペチュニア（原種）','Viola tricolor':'ワイルドパンジー','Pelargonium zonale':'ゼラニウム（原種）','Salvia splendens':'サルビア','Zinnia elegans':'ジニア','Cosmos bipinnatus':'コスモス','Helianthus annuus':'ヒマワリ','Calendula officinalis':'カレンデュラ','Antirrhinum majus':'スナップドラゴン','Dianthus caryophyllus':'カーネーション','Bellis perennis':'デージー','Centaurea cyanus':'コーンフラワー','Lobularia maritima':'スイートアリッサム','Nasturtium officinale':'クレソン','Tropaeolum majus':'ナスタチウム','Hydrangea macrophylla':'ハイドランジア','Catharanthus roseus':'ビンカ','Impatiens walleriana':'インパチェンス','Portulaca grandiflora':'ポーチュラカ','Mirabilis jalapa':'オシロイバナ','Eschscholzia californica':'カリフォルニアポピー','Matthiola incana':'ストック','Lathyrus odoratus':'スイートピー','Digitalis purpurea':'ジギタリス','Alcea rosea':'ホリホック'};
+const opts={executionProviders:['wasm'],graphOptimizationLevel:'all'};
+function controls(){ $('cam').disabled=$('pick').disabled=!classifier||busy; $('run').disabled=!classifier||!source||busy; $('auto').disabled=busy; $('mode').disabled=busy; $('autoLabel').style.display=mode==='plant'?'none':'block'; }
+async function init(){
+ if(busy)return; busy=true; controls();
+ try{
+ ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';ort.env.wasm.numThreads=1;
+ if(classifier){await classifier.release();classifier=null;} if(detector&&mode==='plant'){await detector.release();detector=null;}
+ labels={}; statusText((mode==='plant'?'植物':'昆虫')+'のAIモデルを読み込み中…');
+ if(mode==='plant'){
+ const r=await fetch('./plantnet300K_species_id_2_name.json');if(!r.ok)throw Error('植物ラベル取得失敗');
+ const data=await r.json();const keys=Object.keys(data).sort();if(keys.length!==1081||!keys.every(k=>typeof data[k]==='string'&&/^\d+$/.test(k)))throw Error('植物ラベルの形式が不正です');
+ keys.forEach((k,i)=>{const full=data[k];const scientific=full.split(/\s+/).slice(0,2).join(' ');labels[i]={scientific,full};});
+ classifier=await ort.InferenceSession.create('./plantnet_mobilenetv3.onnx',opts);
+ }else{
+ const r=await fetch('./quarrying_insectid_label_map.txt');if(!r.ok)throw Error('ラベル取得失敗');for(const line of (await r.text()).split(/\r?\n/)){const p=line.replace(/^\uFEFF/,'').trim().split(',');if(p.length>=3&&/^\d+$/.test(p[0].trim()))labels[Number(p[0])]={scientific:p.slice(2).join(',').trim()};}
+ if(!Object.keys(labels).length)throw Error('ラベルが空です');classifier=await ort.InferenceSession.create('./quarrying_insect_identifier.onnx',opts);
+ }
+ activeMode=mode;statusText('AI準備完了！ '+Object.keys(labels).length+'カテゴリ。'+(source?'AI解析を実行してください。':'写真を選択してください。'));
+ }catch(e){classifier=null;activeMode=null;statusText('初期化エラー：'+e.message);}finally{busy=false;controls();}
+}
+$('mode').onchange=()=>{mode=$('mode').value;$('results').replaceChildren();$('cropBox').hidden=true;if(source)draw();init();};
+function prepPlant(im){const c=document.createElement('canvas');c.width=c.height=224;const g=c.getContext('2d');const scale=256/Math.min(im.width,im.height),w=im.width*scale,h=im.height*scale;g.drawImage(im,(224-w)/2,(224-h)/2,w,h);const p=g.getImageData(0,0,224,224).data,n=224*224,a=new Float32Array(3*n),mean=[.485,.456,.406],std=[.229,.224,.225];for(let i=0;i<n;i++)for(let k=0;k<3;k++)a[k*n+i]=(p[4*i+k]/255-mean[k])/std[k];return {tensor:new ort.Tensor('float32',a,[1,3,224,224])};}
+function draw(box){const c=$('view');c.width=source.width;c.height=source.height;const g=c.getContext('2d');g.drawImage(source,0,0);if(box){g.strokeStyle='#00e65b';g.lineWidth=Math.max(3,c.width/150);g.strokeRect(box.x,box.y,box.w,box.h);}c.hidden=false;}
+async function load(e){const f=e.target.files[0];e.target.value='';if(!f)return;source=null;controls();$('results').replaceChildren();$('cropBox').hidden=true;$('view').hidden=true;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);try{const im=new Image();im.src=url;await im.decode();const scale=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));source=document.createElement('canvas');source.width=Math.max(1,Math.round(im.naturalWidth*scale));source.height=Math.max(1,Math.round(im.naturalHeight*scale));source.getContext('2d').drawImage(im,0,0,source.width,source.height);draw();statusText('画像読み込み完了。AI解析を実行してください。');}catch(e){statusText('画像を読み込めません：'+e.message);}controls();}
+function prep(im,n,normalize){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.fillStyle='black';g.fillRect(0,0,n,n);const scale=Math.min(n/im.width,n/im.height),w=Math.round(im.width*scale),h=Math.round(im.height*scale),x=Math.floor((n-w)/2),y=Math.floor((n-h)/2);g.drawImage(im,x,y,w,h);const p=g.getImageData(0,0,n,n).data,a=new Float32Array(3*n*n),mean=[.485,.456,.406],std=[.229,.224,.225];for(let i=0;i<n*n;i++)for(let k=0;k<3;k++){const v=p[4*i+k]/255;a[k*n*n+i]=normalize?(v-mean[k])/std[k]:v;}return {tensor:new ort.Tensor('float32',a,[1,3,n,n]),scale,x,y};}
+async function detect(im){if(!detector){statusText('昆虫検出モデルを読み込み中（約28 MB）…');detector=await ort.InferenceSession.create(DET,opts);}statusText('昆虫の位置を検出中…');const p=prep(im,640,false),out=await detector.run({[detector.inputNames[0]]:p.tensor}),t=out[detector.outputNames[0]],d=t.dims,a=t.data;if(d.length!==3||d[0]!==1||d[2]<6||d[2]>1000)throw Error('検出モデルの出力形式が想定外：'+d.join('×'));let best=null;for(let i=0;i<d[1];i++){const j=i*d[2],obj=a[j+4];if(obj<=.5)continue;let cls=0;for(let k=5;k<d[2];k++)cls=Math.max(cls,a[j+k]);const score=obj*cls;if(!Number.isFinite(score)||score<.25||(best&&score<=best.score))continue;const cx=(a[j]-p.x)/p.scale,cy=(a[j+1]-p.y)/p.scale,w=a[j+2]/p.scale,h=a[j+3]/p.scale;if(![cx,cy,w,h].every(Number.isFinite)||w<=0||h<=0)continue;const x=Math.max(0,Math.floor(cx-w*.6)),y=Math.max(0,Math.floor(cy-h*.6)),r=Math.min(im.width,Math.ceil(cx+w*.6)),b=Math.min(im.height,Math.ceil(cy+h*.6));if(r>x&&b>y)best={x,y,w:r-x,h:b-y,score};}return best;}
+async function wiki(params){const q=new URLSearchParams({...params,format:'json',origin:'*'});const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);try{const r=await fetch('https://www.wikidata.org/w/api.php?'+q,{signal:controller.signal});if(!r.ok)throw Error('Wikidata');return await r.json();}finally{clearTimeout(timer);}}
+async function japanese(s){if(names[s])return names[s];try{const r=await wiki({action:'wbsearchentities',search:s,language:'en',limit:'5'});const ids=(r.search||[]).map(x=>x.id);if(!ids.length)return null;const e=await wiki({action:'wbgetentities',ids:ids.join('|'),props:'claims|labels',languages:'ja'});for(const v of Object.values(e.entities||{})){if(v.claims?.P225?.some(c=>c.mainsnak?.datavalue?.value===s)){const n=v.labels?.ja?.value;if(n&&n!==s){names[s]=n;return n;}}}}catch(e){}return null;}
+function show(ranking) {
+  for (const [i, v] of ranking.entries()) {
+    const s = labels[v.index]?.scientific || '分類番号 ' + v.index;
+    const card = document.createElement('article');
+    const h = document.createElement('strong');
+    const p = document.createElement('p');
+    const score = document.createElement('div');
+    const bar = document.createElement('progress');
+    const a = document.createElement('a');
+
+    h.textContent = (i + 1) + '位：' + (names[s] || s);
+    p.textContent = s;
+    score.textContent = '推定スコア ' + (v.score * 100).toFixed(2) + '%';
+
+    bar.max = 1;
+    bar.value = v.score;
+
+    a.href = 'https://www.google.com/search?q=' + encodeURIComponent(s);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = '詳しく調べる';
+
+    card.append(h);
+
+    if (mode === 'plant' && gardenNames[s]) {
+      const garden = document.createElement('div');
+      garden.textContent = '園芸名・流通名：' + gardenNames[s];
+      garden.style.marginTop = '6px';
+      garden.style.color = '#28744f';
+      card.append(garden);
+    }
+
+    card.append(p, score, bar, a);
+
+    // 1位の昆虫だけマイ図鑑登録ボタンを表示
+    if (i === 0 && mode === 'insect') {
+      const register = document.createElement('button');
+      register.textContent = '📖 マイ図鑑に登録する';
+
+      register.onclick = () => {
+        if (!bookDB) {
+          alert('図鑑の準備ができていません。');
+          return;
+        }
+
+        const image = $('cropBox').hidden
+          ? source
+          : $('crop');
+
+        image.toBlob((blob) => {
+          if (!blob) {
+            alert('写真を保存できませんでした。');
+            return;
+          }
+
+          addToMyBook({
+            name: names[s] || s,
+            scientific: s,
+            image: blob,
+           date: new Date().toLocaleDateString('ja-JP'),
+area: window.selectedGardenAreaName || ''
+          });
+        }, 'image/jpeg', 0.9);
+      };
+
+      card.append(register);
+    }
+
+    $('results').append(card);
+
+    japanese(s).then(n => {
+      if (n) {
+        h.textContent = (i + 1) + '位：' + n;
+      } else {
+        h.textContent = (i + 1) + '位：' + s + '（和名未取得）';
+      }
+    });
+  }
+}
+async function analyze(){if(busy||!source||!classifier||activeMode!==mode)return;busy=true;controls();$('results').replaceChildren();$('cropBox').hidden=true;draw();const start=performance.now();let note=mode==='plant'?'植物：中央領域で解析':'画像全体で解析';try{let im=source;if(mode==='insect'&&$('auto').checked){try{const b=await detect(source);if(b){draw(b);const c=$('crop');c.width=b.w;c.height=b.h;c.getContext('2d').drawImage(source,b.x,b.y,b.w,b.h,0,0,b.w,b.h);$('cropBox').hidden=false;im=c;note='自動切り抜きで解析';}else note='昆虫を検出できず、画像全体で解析';}catch(e){note='検出失敗（'+e.message+'）：画像全体で解析';}}statusText('種類を識別中…');await new Promise(r=>setTimeout(r,30));const p=mode==='plant'?prepPlant(im):prep(im,224,true),o=await classifier.run({[classifier.inputNames[0]]:p.tensor}),v=Array.from(o[classifier.outputNames[0]].data);if(v.length!==Object.keys(labels).length)throw Error('出力とラベル数が不一致');const m=Math.max(...v),exp=v.map(x=>Math.exp(x-m)),sum=exp.reduce((a,b)=>a+b,0),ranking=exp.map((x,index)=>({index,score:x/sum})).sort((a,b)=>b.score-a.score).slice(0,5);show(ranking);awardStamp(ranking[0]);statusText(note+' ／ '+((performance.now()-start)/1000).toFixed(2)+'秒'+(ranking[0].score<.3?' ／ 識別が困難です。近づいて再撮影してください。':' ／ 解析完了！'));}catch(e){statusText('解析エラー：'+e.message);}finally{busy=false;controls();}}
+
+const stampTypes=[
+ {id:'ladybug',name:'テントウムシ',image:'stamp_ladybug.webp',genera:['Coccinella','Harmonia','Adalia','Propylea','Henosepilachna','Epilachna','Hippodamia','Chilocorus','Coleomegilla','Aiolocaria','Oenopia','Calvia','Anatis','Scymnus'],taxa:['Coccinellidae']},
+ {id:'beetle',name:'カブトムシ',image:'stamp_beetle.webp',genera:['Trypoxylus','Allomyrina','Dynastes','Oryctes','Xylotrupes','Chalcosoma','Megasoma','Strategus','Augosoma','Golofa','Eupatorus','Enema'],taxa:['Dynastinae']},
+ {id:'butterfly',name:'チョウチョ',image:'stamp_butterfly.webp',genera:['Papilio','Pieris','Graphium','Byasa','Atrophaneura','Parnassius','Danaus','Vanessa','Junonia','Argynnis','Fabriciana','Polygonia','Nymphalis','Aglais','Idea','Euploea','Tirumala','Morpho','Colias','Gonepteryx','Eurema','Anthocharis','Leptidea','Lycaena','Zizeeria','Zizina','Pseudozizeeria','Celastrina','Polyommatus','Lampides','Limenitis','Neptis','Apatura','Sasakia','Charaxes','Lethe','Ypthima','Mycalesis','Melanargia','Maniola','Coenonympha','Hesperia','Ochlodes','Parnara','Pelopidas'],taxa:['Papilionoidea','Papilionidae','Pieridae','Nymphalidae','Lycaenidae','Riodinidae','Hesperiidae','Hedylidae']}
+];
+const stampKey='insect-ai.stamps.v1';let earned={};let storageOK=true;
+try{const saved=JSON.parse(localStorage.getItem(stampKey)||'{}');if(saved&&typeof saved==='object')for(const t of stampTypes)if(typeof saved[t.id]==='string')earned[t.id]=saved[t.id];}catch(e){storageOK=false;}
+function renderStamps(fresh){const grid=$('stampGrid');grid.replaceChildren();for(const t of stampTypes){const slot=document.createElement('div');slot.className='stampSlot'+(earned[t.id]?'':' locked')+(fresh===t.id?' fresh':'');const img=document.createElement('img');img.src='./'+t.image;img.alt=earned[t.id]?t.name+'のスタンプ':'未獲得';const name=document.createElement('strong');name.textContent=t.name;const state=document.createElement('small');state.textContent=earned[t.id]?'獲得済み':'未発見';slot.append(img,name,state);grid.append(slot);}const count=stampTypes.filter(t=>earned[t.id]).length;$('stampCount').textContent=count+' / 3 獲得'+(count===3?'！ コンプリート！':'');}
+function awardStamp(top){$('stampNotice').textContent='';if(mode!=='insect'||!top||!Number.isFinite(top.score)||top.score<.30)return;const s=(labels[top.index]?.scientific||'').trim();const genus=s.split(/\s+/)[0];const t=stampTypes.find(t=>t.genera.includes(genus)||t.taxa.includes(s));if(!t)return;if(earned[t.id]){$('stampNotice').textContent=t.name+'は獲得済みです。';return;}earned[t.id]=new Date().toISOString();try{localStorage.setItem(stampKey,JSON.stringify(earned));}catch(e){storageOK=false;}renderStamps(t.id);$('stampNotice').textContent=t.name+'のスタンプGET！'+(storageOK?'':'（端末に保存できませんでした）');}
+$('stampReset').addEventListener('click',()=>{if(busy)return;if(!confirm('獲得したスタンプをすべてリセットしますか？\nこの操作は元に戻せません。'))return;try{localStorage.removeItem(stampKey);}catch(e){$('stampNotice').textContent='保存データを削除できませんでした。';return;}earned={};renderStamps();$('stampNotice').textContent='スタンプをリセットしました。';});
+renderStamps();if(!storageOK)$('stampNotice').textContent='保存領域を利用できません。履歴が残らない場合があります。';
+
+// ===== マイ図鑑：IndexedDB =====
+
+let bookDB = null;
+let bookImageUrls = [];
+
+const bookDBRequest = indexedDB.open('InsectFieldGuide', 1);
+
+bookDBRequest.onupgradeneeded = (event) => {
+  const db = event.target.result;
+
+  if (!db.objectStoreNames.contains('insects')) {
+    db.createObjectStore('insects', {
+      keyPath: 'id',
+      autoIncrement: true
+    });
+  }
+};
+
+bookDBRequest.onsuccess = (event) => {
+  bookDB = event.target.result;
+  renderMyBook();
+};
+
+bookDBRequest.onerror = () => {
+  alert('マイ図鑑の保存領域を開けませんでした。');
+};
+
+// 虫を登録
+function addToMyBook(insect) {
+  if (!bookDB) {
+    alert('マイ図鑑の準備ができていません。');
+    return;
+  }
+
+  const transaction = bookDB.transaction('insects', 'readwrite');
+  transaction.objectStore('insects').add(insect);
+
+  transaction.oncomplete = () => {
+    renderMyBook();
+    alert('マイ図鑑に登録しました！');
+  };
+
+  transaction.onerror = () => {
+    alert('登録できませんでした。');
+  };
+}
+
+// マイ図鑑を表示
+function renderMyBook() {
+  if (!bookDB) return;
+
+  const list = $('my-book-list');
+
+  // 前回表示した画像URLを解放
+  bookImageUrls.forEach((imageUrl) => {
+    URL.revokeObjectURL(imageUrl);
+  });
+  bookImageUrls = [];
+
+  list.replaceChildren();
+
+  const transaction = bookDB.transaction('insects', 'readonly');
+  const request = transaction.objectStore('insects').getAll();
+
+  request.onsuccess = () => {
+    const insects = request.result;
+
+    if (insects.length === 0) {
+      const empty = document.createElement('p');
+      empty.textContent = 'まだ虫が登録されていません。';
+      list.append(empty);
+      return;
+    }
+
+    insects.forEach((insect) => {
+      const card = document.createElement('div');
+      card.className = 'insect-card';
+
+      const img = document.createElement('img');
+      const imageUrl = URL.createObjectURL(insect.image);
+
+      bookImageUrls.push(imageUrl);
+
+      img.src = imageUrl;
+      img.alt = insect.name;
+
+      const name = document.createElement('h3');
+      name.textContent = insect.name;
+
+      const date = document.createElement('p');
+      date.textContent = insect.date;
+const area = document.createElement('p');
+area.textContent = insect.area
+  ? '📍 ' + insect.area
+  : '📍 場所未登録';
+area.className = 'insect-area';
+      const remove = document.createElement('button');
+      remove.textContent = '削除';
+
+      remove.onclick = () => {
+        if (!confirm('この虫を図鑑から削除しますか？')) return;
+
+        const tx = bookDB.transaction('insects', 'readwrite');
+
+        tx.objectStore('insects').delete(insect.id);
+
+        tx.oncomplete = () => {
+          renderMyBook();
+        };
+
+        tx.onerror = () => {
+          alert('削除できませんでした。');
+        };
+      };
+
+      card.append(img, name, date, remove);
+      list.append(card);
+    });
+  };
+
+  request.onerror = () => {
+    alert('マイ図鑑を読み込めませんでした。');
+  };
+}
+
+// ===== ボタンの動作 =====
+
+$('cam').onclick = () => $('camera').click();
+$('pick').onclick = () => $('file').click();
+
+$('camera').onchange = load;
+$('file').onchange = load;
+
+$('run').onclick = analyze;
+
+// AIの初期化
+init();</script>
+<script>
+document.querySelectorAll('.nav-item').forEach(button => {
+  button.addEventListener('click', () => {
+    const target = button.dataset.target;
+
+    // 植物・虫のモード切り替え
+    if (target === 'plant-section' || target === 'insect-section') {
+      const mode = document.getElementById('mode');
+      mode.value = target === 'plant-section' ? 'plant' : 'insect';
+      init();
+      mode.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // 図鑑・マップへの移動
+    const section = document.getElementById(target);
+    if (section) {
+      section.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+</script>
+<script>
+(() => {
+  const areaNames = {
+    meadow: 'メドウガーデン',
+    gravel: 'グラベルガーデン',
+    mixed: 'ミックスボーダー',
+    roses: 'ロージズ',
+    cottage: 'コテージガーデン',
+    woodland: 'ウッドランドガーデン',
+    wildflowers: 'ワイルドフラワーズ',
+    merry: 'メリーゴーランド',
+    stream: 'ストリームサイドガーデン'
+  };
+
+  window.selectedGardenArea = '';
+
+  const map = document.querySelector('.storybook-map');
+  if (!map) return;
+
+  const message = document.createElement('p');
+  message.id = 'selected-garden-area';
+  message.textContent = '🌿 地図から探検する場所を選んでね';
+  message.style.cssText =
+    'margin:12px auto;padding:12px;background:#eee4c9;border:1px solid #b99a68;border-radius:8px;color:#5d573e;font-family:serif;';
+
+  map.parentElement.after(message);
+
+  function selectArea(place) {
+    const area = place.dataset.area;
+    if (!areaNames[area]) return;
+
+    window.selectedGardenArea = area;
+   window.selectedGardenAreaName = areaNames[area];
+
+    map.querySelectorAll('.map-place').forEach(item => {
+      item.classList.remove('selected');
+    });
+
+    place.classList.add('selected');
+    message.textContent = '📍 選択中の場所：' + areaNames[area];
+  }
+
+  map.querySelectorAll('.map-place').forEach(place => {
+    place.addEventListener('click', () => selectArea(place));
+
+    place.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectArea(place);
+      }
+    });
+  });
+})();
+</script>
+
+ <script>
+(() => {
+  const toggle = document.getElementById('menu-toggle');
+  const panel = document.getElementById('menu-panel');
+  const close = document.getElementById('menu-close');
+
+  // メニューを開く
+  toggle.addEventListener('click', () => {
+    panel.hidden = false;
+  });
+
+  // メニューを閉じる
+  close.addEventListener('click', () => {
+    panel.hidden = true;
+  });
+
+  // メニューの外側を押しても閉じる
+  panel.addEventListener('click', (event) => {
+    if (event.target === panel) {
+      panel.hidden = true;
+    }
+  });
+
+  // メニュー項目を押したら閉じる
+  panel.querySelectorAll('.menu-item').forEach(item => {
+    item.addEventListener('click', () => {
+      panel.hidden = true;
+    });
+  });
+})();
+</script>
+</body></html>
