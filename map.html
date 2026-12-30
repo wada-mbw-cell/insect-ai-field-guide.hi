@@ -742,7 +742,6 @@ footer {
   border-radius: 0 0 12px 12px;
   box-shadow: 0 4px 10px #59483233;
 }
-}
 
 .nav-item {
   display: block;
@@ -783,6 +782,84 @@ footer {
     font-size: 12px;
     padding: 11px 5px;
   }
+}
+
+  /* 森の道しるべ風ナビゲーション */
+.quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 850px;
+    margin: 0 auto 36px;
+}
+
+.quick-nav .nav-item {
+    flex: 1 1 140px;
+    padding: 13px 8px;
+    font-family: 'Kaisei Decol', serif;
+    font-size: 14px;
+    color: #594b38;
+    text-decoration: none;
+
+    background:
+        repeating-linear-gradient(
+            178deg,
+            transparent 0px,
+            transparent 8px,
+            #8b69451c 9px,
+            transparent 12px
+        ),
+        linear-gradient(
+            100deg,
+            #d3b98e,
+            #f2e2bf 50%,
+            #d8bf96
+        );
+
+    border: 3px double #b29863;
+    border-radius: 5px 9px 6px 8px;
+
+    box-shadow:
+        0 3px 0 #92764e,
+        0 5px 10px #263b3540;
+
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+.quick-nav .nav-item:hover {
+    transform: translateY(-2px);
+    background: #f5e7c8;
+}
+
+/* 現在開いているページ */
+.quick-nav .nav-item[aria-current="page"] {
+    background: linear-gradient(
+        120deg,
+        #f5edcf,
+        #e4d6aa
+    );
+    border-color: #e4c67e;
+    color: #43563c;
+    box-shadow:
+        0 3px 0 #92764e,
+        inset 0 0 8px #fff9e8;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+    .quick-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .quick-nav .nav-item {
+        font-size: 12px;
+        padding: 12px 4px;
+    }
 }
  </style>
 
