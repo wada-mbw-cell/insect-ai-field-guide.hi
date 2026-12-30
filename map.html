@@ -818,6 +818,44 @@ footer {
         white-space: normal;
     }
 }
+  /* スマホ向け縦長マップの表示調整 */
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px 5px;
+    }
+
+    .garden-map {
+        margin: 10px auto;
+        padding: 12px 2px;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .storybook-map-wrap {
+        width: 100%;
+        margin: 15px auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .storybook-map {
+        width: 100%;
+        height: auto;
+    }
+
+    .map-place text {
+        font-size: 13px;
+        stroke-width: 2px;
+    }
+
+    .map-caption {
+        font-size: 12px;
+    }
+}
  </style>
 
 </head>
