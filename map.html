@@ -837,144 +837,318 @@ footer {
   <h2>🌿 MOEGI 森の探検マップ</h2>
   <p>地図をたどって、<br class="sp-br">森の小さな生き物たちを探そう。</p>
 
-  <div class="storybook-map-wrap">
-    <svg class="storybook-map" viewBox="0 0 700 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOEGI 森の探検マップ">
+  <svg class="storybook-map" viewBox="0 0 320 880"
+     xmlns="http://www.w3.org/2000/svg"
+     role="group" aria-label="MOEGI 森の探検マップ">
 
-      <defs>
-        <pattern id="paperTexture" width="35" height="35" patternUnits="userSpaceOnUse">
-          <circle cx="5" cy="8" r="1" fill="#9c835c" opacity=".13"/>
-          <circle cx="24" cy="27" r="1.2" fill="#9c835c" opacity=".12"/>
-        </pattern>
-      </defs>
+  <defs>
+    <pattern id="paperTexture" width="30" height="30"
+             patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="8" r="1" fill="#9c835c" opacity=".13"/>
+      <circle cx="24" cy="27" r="1.2" fill="#9c835c" opacity=".12"/>
+    </pattern>
 
-      <rect x="8" y="8" width="684" height="544" rx="22"
-            fill="#f4e8c9" stroke="#a88b55" stroke-width="4"/>
-      <rect x="17" y="17" width="666" height="526" rx="17"
-            fill="url(#paperTexture)" stroke="#c5aa72" stroke-width="1.5"/>
+    <!-- 木のイラスト -->
+    <g id="tree">
+      <path d="M-3 5 H3 V19 H-3 Z" fill="#98764e"/>
+      <circle cx="0" cy="-5" r="13" fill="#87996e"/>
+      <circle cx="-7" cy="0" r="9" fill="#a1ad80"/>
+      <circle cx="7" cy="0" r="9" fill="#71865f"/>
+    </g>
 
-      <!-- 小川 -->
-      <path d="M35 390 C130 340 155 450 260 405 S400 350 480 405 S590 465 665 400"
-            fill="none" stroke="#9bb9ad" stroke-width="28" opacity=".65"/>
-      <path d="M35 390 C130 340 155 450 260 405 S400 350 480 405 S590 465 665 400"
-            fill="none" stroke="#d5e1ce" stroke-width="3" stroke-dasharray="8 9"/>
+    <!-- 建物のイラスト -->
+    <g id="house">
+      <rect x="-14" y="-3" width="28" height="23"
+            rx="2" fill="#e0c69b" stroke="#9b8057"/>
+      <path d="M-19 -3 L0 -20 L19 -3 Z"
+            fill="#a17b60" stroke="#80634c"/>
+      <rect x="-4" y="8" width="8" height="12"
+            fill="#927452"/>
+      <rect x="-10" y="2" width="6" height="6"
+            fill="#f8edc9"/>
+      <rect x="4" y="2" width="6" height="6"
+            fill="#f8edc9"/>
+    </g>
 
-      <!-- 探検の道 -->
-      <path d="M90 270 C145 215 190 300 255 255 S365 180 420 250 S535 300 610 220"
-            fill="none" stroke="#b89a66" stroke-width="8"
-            stroke-linecap="round" stroke-dasharray="3 13"/>
-
-      <path d="M100 270 C160 350 220 330 280 300 S390 330 440 270 S540 220 610 220"
-            fill="none" stroke="#b89a66" stroke-width="5"
-            stroke-linecap="round" stroke-dasharray="3 12"/>
-
-      <!-- 木の飾り -->
-      <g fill="#788766" stroke="#596b4d" stroke-width="2">
-        <circle cx="65" cy="100" r="29"/>
-        <circle cx="90" cy="85" r="25"/>
-        <circle cx="115" cy="105" r="28"/>
-        <circle cx="610" cy="90" r="30"/>
-        <circle cx="640" cy="110" r="25"/>
-        <circle cx="580" cy="115" r="24"/>
-        <circle cx="75" cy="475" r="30"/>
-        <circle cx="105" cy="490" r="25"/>
-        <circle cx="620" cy="485" r="29"/>
-        <circle cx="650" cy="465" r="24"/>
+    <!-- 花のイラスト -->
+    <g id="flower">
+      <g fill="#ce9692">
+        <circle cx="0" cy="-4" r="4"/>
+        <circle cx="4" cy="0" r="4"/>
+        <circle cx="0" cy="4" r="4"/>
+        <circle cx="-4" cy="0" r="4"/>
       </g>
+      <circle r="3" fill="#e9c77d"/>
+    </g>
+  </defs>
 
-      <!-- 花 -->
-      <g fill="#d99b91">
-        <circle cx="180" cy="85" r="6"/>
-        <circle cx="190" cy="78" r="6"/>
-        <circle cx="200" cy="85" r="6"/>
-        <circle cx="190" cy="94" r="6"/>
-      </g>
-      <g fill="#e5bd68">
-        <circle cx="510" cy="480" r="6"/>
-        <circle cx="520" cy="473" r="6"/>
-        <circle cx="530" cy="480" r="6"/>
-        <circle cx="520" cy="489" r="6"/>
-      </g>
+  <!-- 古い紙の背景 -->
+  <rect x="3" y="3" width="314" height="874" rx="15"
+        fill="#f4e8c9" stroke="#a88b55" stroke-width="2"/>
 
-      <!-- エリア -->
-      <g class="map-place" data-area="meadow" role="button" tabindex="0">
-        <circle cx="155" cy="165" r="31" fill="#d8c98d" stroke="#8d8256" stroke-width="2"/>
-        <path d="M140 170 Q155 135 170 170" fill="#8b9b69"/>
-        <text x="155" y="211" text-anchor="middle">メドウガーデン</text>
-      </g>
+  <rect x="9" y="9" width="302" height="862" rx="10"
+        fill="url(#paperTexture)" stroke="#c5aa72"/>
 
-      <g class="map-place" data-area="gravel" role="button" tabindex="0">
-        <circle cx="345" cy="105" r="31" fill="#d9c6a1" stroke="#9a805b" stroke-width="2"/>
-        <circle cx="335" cy="100" r="5" fill="#a99578"/>
-        <circle cx="350" cy="112" r="6" fill="#a99578"/>
-        <circle cx="359" cy="95" r="4" fill="#a99578"/>
-        <text x="345" y="151" text-anchor="middle">グラベルガーデン</text>
-      </g>
+  <!-- 園内の緑地 -->
+  <g fill="#a6b38a" opacity=".65">
+    <path d="M105 55 Q210 40 235 130 L210 205
+             Q125 235 80 160 Z"/>
 
-      <g class="map-place" data-area="mixed" role="button" tabindex="0">
-        <circle cx="535" cy="175" r="31" fill="#d9c49a" stroke="#9a805b" stroke-width="2"/>
-        <path d="M520 180 Q535 145 550 180" fill="#8a9a68"/>
-        <text x="535" y="221" text-anchor="middle">ミックスボーダー</text>
-      </g>
+    <path d="M95 220 Q155 195 175 270
+             L150 420 Q90 445 80 365 Z"/>
 
-      <g class="map-place" data-area="roses" role="button" tabindex="0">
-        <circle cx="100" cy="300" r="31" fill="#e3c0ae" stroke="#a87969" stroke-width="2"/>
-        <g fill="#c77d7d">
-          <circle cx="91" cy="294" r="7"/>
-          <circle cx="105" cy="289" r="7"/>
-          <circle cx="105" cy="304" r="7"/>
-        </g>
-        <text x="100" y="346" text-anchor="middle">ロージズ</text>
-      </g>
+    <path d="M225 220 Q295 290 290 390
+             L270 510 Q215 530 215 460 Z"/>
 
-      <g class="map-place" data-area="cottage" role="button" tabindex="0">
-        <circle cx="300" cy="250" r="31" fill="#dfc69d" stroke="#9b8057" stroke-width="2"/>
-        <path d="M282 250 L300 233 L318 250 V267 H282 Z" fill="#a87959"/>
-        <path d="M288 253 H312 V267 H288 Z" fill="#f3e6c9"/>
-        <text x="300" y="296" text-anchor="middle">コテージガーデン</text>
-      </g>
+    <path d="M145 650 Q205 620 235 710
+             L200 820 Q110 845 105 745 Z"/>
+  </g>
 
-      <g class="map-place" data-area="woodland" role="button" tabindex="0">
-        <circle cx="580" cy="320" r="31" fill="#b9c4a0" stroke="#72815e" stroke-width="2"/>
-        <path d="M580 290 L561 325 H599 Z" fill="#637b59"/>
-        <path d="M580 300 L565 335 H595 Z" fill="#82956a"/>
-        <text x="580" y="366" text-anchor="middle">ウッドランドガーデン</text>
-      </g>
+  <!-- 園内の道 -->
+  <g fill="none" stroke-linecap="round"
+     stroke-linejoin="round">
 
-      <g class="map-place" data-area="wildflowers" role="button" tabindex="0">
-        <circle cx="205" cy="455" r="31" fill="#e5d4a6" stroke="#a28b5c" stroke-width="2"/>
-        <g fill="#d69a91">
-          <circle cx="195" cy="450" r="7"/>
-          <circle cx="210" cy="444" r="7"/>
-          <circle cx="215" cy="460" r="7"/>
-        </g>
-        <text x="205" y="501" text-anchor="middle">ワイルドフラワーズ</text>
-      </g>
+    <path d="M125 25
+             C100 85 45 135 45 215
+             L45 440
+             C45 555 65 630 125 700
+             L155 850"
+          stroke="#b9a17a" stroke-width="17"/>
 
-      <g class="map-place" data-area="merry" role="button" tabindex="0">
-        <circle cx="430" cy="475" r="31" fill="#e4d0a2" stroke="#a28b5c" stroke-width="2"/>
-        <circle cx="430" cy="475" r="19" fill="none" stroke="#a87959" stroke-width="2"/>
-        <path d="M430 456 V494 M411 475 H449" stroke="#a87959" stroke-width="2"/>
-        <text x="430" y="521" text-anchor="middle">メリーゴーランド</text>
-      </g>
+    <path d="M125 25
+             C100 85 45 135 45 215
+             L45 440
+             C45 555 65 630 125 700
+             L155 850"
+          stroke="#e7d5ae" stroke-width="13"/>
 
-      <g class="map-place" data-area="stream" role="button" tabindex="0">
-        <circle cx="535" cy="405" r="31" fill="#c5d6c7" stroke="#7e9b8b" stroke-width="2"/>
-        <path d="M514 402 Q525 390 536 402 T558 402" fill="none" stroke="#729d9a" stroke-width="4"/>
-        <path d="M514 414 Q525 402 536 414 T558 414" fill="none" stroke="#729d9a" stroke-width="3"/>
-        <text x="535" y="451" text-anchor="middle">ストリームサイドガーデン</text>
-      </g>
+    <path d="M45 180
+             Q140 195 205 215
+             Q270 240 275 350
+             Q300 455 245 520
+             Q180 545 150 600
+             Q125 640 125 700"
+          stroke="#c8af80" stroke-width="12"/>
 
-      <!-- コンパス -->
-      <g transform="translate(625 270)">
-        <circle r="25" fill="#f5e8c8" stroke="#a88b55" stroke-width="2"/>
-        <path d="M0 -19 L7 0 L0 19 L-7 0 Z" fill="#8b7752"/>
-        <text x="0" y="-29" text-anchor="middle" font-size="12" fill="#786444">N</text>
-      </g>
+    <path d="M45 180
+             Q140 195 205 215
+             Q270 240 275 350
+             Q300 455 245 520
+             Q180 545 150 600
+             Q125 640 125 700"
+          stroke="#f1dfb8" stroke-width="8"/>
 
-      <!-- タイトル飾り -->
-      <text x="350" y="525" text-anchor="middle"
-            font-size="12" fill="#8c7955">MOEGI NATURAL GARDENS</text>
-    </svg>
+    <path d="M145 205 Q110 300 130 390
+             Q150 465 125 520
+             Q105 570 150 600"
+          stroke="#d0b68b" stroke-width="9"/>
+  </g>
+
+  <!-- 中央の広場 -->
+  <rect x="155" y="325" width="65" height="175"
+        rx="24" fill="#e9dcb9"
+        stroke="#c4b18b"/>
+
+  <!-- 小川 -->
+  <path d="M110 665 Q145 680 150 720 T205 765"
+        fill="none" stroke="#91b6ad"
+        stroke-width="10" stroke-linecap="round"/>
+
+  <!-- 木々 -->
+  <g>
+    <use href="#tree" x="85" y="85"/>
+    <use href="#tree" x="110" y="65"/>
+    <use href="#tree" x="245" y="100"/>
+    <use href="#tree" x="265" y="125"/>
+    <use href="#tree" x="65" y="275"/>
+    <use href="#tree" x="65" y="340"/>
+    <use href="#tree" x="290" y="310"/>
+    <use href="#tree" x="290" y="370"/>
+    <use href="#tree" x="265" y="540"/>
+    <use href="#tree" x="80" y="585"/>
+    <use href="#tree" x="100" y="780"/>
+    <use href="#tree" x="225" y="810"/>
+  </g>
+
+  <!-- 建物 -->
+  <g>
+    <use href="#house" x="155" y="65"/>
+    <use href="#house" x="180" y="145"/>
+    <use href="#house" x="210" y="270"/>
+    <use href="#house" x="105" y="365"/>
+    <use href="#house" x="105" y="485"/>
+    <use href="#house" x="240" y="550"/>
+    <use href="#house" x="185" y="660"/>
+    <use href="#house" x="225" y="745"/>
+    <use href="#house" x="205" y="795"/>
+  </g>
+
+  <!-- 花の装飾 -->
+  <g>
+    <use href="#flower" x="95" y="130"/>
+    <use href="#flower" x="110" y="145"/>
+    <use href="#flower" x="85" y="310"/>
+    <use href="#flower" x="90" y="420"/>
+    <use href="#flower" x="245" y="340"/>
+    <use href="#flower" x="255" y="355"/>
+    <use href="#flower" x="175" y="780"/>
+  </g>
+
+  <!-- 1 メドウガーデン -->
+  <g class="map-place" data-area="meadow"
+     role="button" tabindex="0" aria-label="メドウガーデン">
+
+    <rect x="130" y="83" width="170" height="52"
+          fill="transparent"/>
+
+    <circle cx="155" cy="105" r="19"
+            fill="#d8c98d" stroke="#8d8256" stroke-width="2"/>
+
+    <text x="155" y="110" text-anchor="middle">1</text>
+    <text x="180" y="102">メドウ</text>
+    <text x="180" y="117">ガーデン</text>
+  </g>
+
+  <!-- 2 グラベルガーデン -->
+  <g class="map-place" data-area="gravel"
+     role="button" tabindex="0" aria-label="グラベルガーデン">
+
+    <rect x="125" y="190" width="175" height="50"
+          fill="transparent"/>
+
+    <circle cx="150" cy="215" r="19"
+            fill="#d9c6a1" stroke="#9a805b" stroke-width="2"/>
+
+    <text x="150" y="220" text-anchor="middle">2</text>
+    <text x="175" y="212">グラベル</text>
+    <text x="175" y="227">ガーデン</text>
+  </g>
+
+  <!-- 3 ミックスボーダー -->
+  <g class="map-place" data-area="mixed"
+     role="button" tabindex="0" aria-label="ミックスボーダー">
+
+    <rect x="65" y="265" width="150" height="52"
+          fill="transparent"/>
+
+    <circle cx="100" cy="285" r="19"
+            fill="#d9c49a" stroke="#9a805b" stroke-width="2"/>
+
+    <text x="100" y="290" text-anchor="middle">3</text>
+    <text x="125" y="282">ミックス</text>
+    <text x="125" y="297">ボーダー</text>
+  </g>
+
+  <!-- 4 ロージズ -->
+  <g class="map-place" data-area="roses"
+     role="button" tabindex="0" aria-label="ロージズ">
+
+    <rect x="65" y="385" width="105" height="65"
+          fill="transparent"/>
+
+    <circle cx="115" cy="405" r="19"
+            fill="#e3c0ae" stroke="#a87969" stroke-width="2"/>
+
+    <text x="115" y="410" text-anchor="middle">4</text>
+    <text x="115" y="440" text-anchor="middle">ロージズ</text>
+  </g>
+
+  <!-- 5 コテージガーデン -->
+  <g class="map-place" data-area="cottage"
+     role="button" tabindex="0" aria-label="コテージガーデン">
+
+    <rect x="55" y="495" width="110" height="70"
+          fill="transparent"/>
+
+    <circle cx="100" cy="515" r="19"
+            fill="#dfc69d" stroke="#9b8057" stroke-width="2"/>
+
+    <text x="100" y="520" text-anchor="middle">5</text>
+    <text x="100" y="547" text-anchor="middle">コテージ</text>
+    <text x="100" y="562" text-anchor="middle">ガーデン</text>
+  </g>
+
+  <!-- 7 ワイルドフラワーズ -->
+  <g class="map-place" data-area="wildflowers"
+     role="button" tabindex="0" aria-label="ワイルドフラワーズ">
+
+    <rect x="210" y="355" width="100" height="65"
+          fill="transparent"/>
+
+    <circle cx="255" cy="375" r="19"
+            fill="#e5d4a6" stroke="#a28b5c" stroke-width="2"/>
+
+    <text x="255" y="380" text-anchor="middle">7</text>
+    <text x="255" y="407" text-anchor="middle">ワイルド</text>
+    <text x="255" y="422" text-anchor="middle">フラワーズ</text>
+  </g>
+
+  <!-- 6 ウッドランドガーデン -->
+  <g class="map-place" data-area="woodland"
+     role="button" tabindex="0" aria-label="ウッドランドガーデン">
+
+    <rect x="225" y="430" width="85" height="70"
+          fill="transparent"/>
+
+    <circle cx="275" cy="450" r="19"
+            fill="#b9c4a0" stroke="#72815e" stroke-width="2"/>
+
+    <text x="275" y="455" text-anchor="middle">6</text>
+    <text x="267" y="482" text-anchor="middle">ウッドランド</text>
+    <text x="267" y="497" text-anchor="middle">ガーデン</text>
+  </g>
+
+  <!-- 8 メリーゴーランド -->
+  <g class="map-place" data-area="merry"
+     role="button" tabindex="0" aria-label="メリーゴーランド">
+
+    <rect x="170" y="505" width="140" height="65"
+          fill="transparent"/>
+
+    <circle cx="205" cy="525" r="19"
+            fill="#e4d0a2" stroke="#a28b5c" stroke-width="2"/>
+
+    <text x="205" y="530" text-anchor="middle">8</text>
+    <text x="205" y="557" text-anchor="middle">メリー</text>
+    <text x="205" y="572" text-anchor="middle">ゴーランド</text>
+  </g>
+
+  <!-- 9 ストリームサイドガーデン -->
+  <g class="map-place" data-area="stream"
+     role="button" tabindex="0" aria-label="ストリームサイドガーデン">
+
+    <rect x="75" y="695" width="170" height="75"
+          fill="transparent"/>
+
+    <circle cx="145" cy="715" r="19"
+            fill="#c5d6c7" stroke="#7e9b8b" stroke-width="2"/>
+
+    <text x="145" y="720" text-anchor="middle">9</text>
+    <text x="145" y="747" text-anchor="middle">ストリームサイド</text>
+    <text x="145" y="762" text-anchor="middle">ガーデン</text>
+  </g>
+
+  <!-- コンパス -->
+  <g transform="translate(280 45)">
+    <circle r="17" fill="#f5e8c8" stroke="#a88b55"/>
+    <path d="M0 -13 L5 0 L0 13 L-5 0 Z"
+          fill="#8b7752"/>
+    <text x="0" y="-22" text-anchor="middle"
+          font-size="11" fill="#786444">N</text>
+  </g>
+
+  <!-- マップ下部の装飾 -->
+  <text x="160" y="852" text-anchor="middle"
+        font-size="9" fill="#8c7955">
+    MOEGI NATURAL GARDENS
+  </text>
+
+  <text x="160" y="866" text-anchor="middle"
+        font-size="8" fill="#8c7955">
+    園内簡易マップ・縮尺不同
+  </text>
+
+</svg>
   </div>
 
   <p class="map-caption">🌼 森をめぐって、小さな出会いを記録しよう 🌼</p>
