@@ -724,86 +724,40 @@ footer {
   background: #e9dfc5;
 }
 
- /* 画面移動メニュー */
-.quick-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  display: flex;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: 10px;
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto 30px;
-  padding: 12px 16px;
-  background: #e9dfc9;
-  border: 1px solid #b99d69;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 4px 10px #59483233;
-}
-}
-
-.nav-item {
-  display: block;
-  flex: 1 1 150px;
-  text-decoration: none;
-  padding: 12px 10px;
-  background: #faf4e5;
-  color: #594832;
-  border: 1px solid #b99d69;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.nav-item:hover {
-  background: #e4d5b5;
-}
-
-@media (max-width: 480px) {
-   .quick-nav {
-  gap: 5px;
-  padding: 8px 5px;
-  overflow-x: auto;
-  justify-content: flex-start;
-  flex-wrap: nowrap;
-}
-
-.nav-item {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  font-size: 12px;
-  padding: 10px 12px;
-}
-
-  .nav-item {
-    flex: 1 1 42%;
-    font-size: 12px;
-    padding: 11px 5px;
-  }
-}
- 
 /* スタンプ帳の配置が決まるまで非表示 */
-#stampBook { display: none !important; }
-  /* 森の道しるべ風ナビゲーション */
+#stampBook {
+    display: none !important;
+}
+
+/* 森の道しるべ風ナビゲーション */
 .quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+    width: 100%;
     max-width: 850px;
     margin: 0 auto 36px;
+    padding: 12px 8px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .quick-nav .nav-item {
+    display: block;
     flex: 1 1 140px;
+    min-width: 0;
     padding: 13px 8px;
     font-family: 'Kaisei Decol', serif;
     font-size: 14px;
     color: #594b38;
     text-decoration: none;
+    text-align: center;
+    cursor: pointer;
 
     background:
         repeating-linear-gradient(
@@ -827,8 +781,7 @@ footer {
         0 3px 0 #92764e,
         0 5px 10px #263b3540;
 
-    transition: background-color 0.2s,
-                transform 0.2s;
+    transition: 0.2s;
 }
 
 .quick-nav .nav-item:hover {
@@ -857,11 +810,13 @@ footer {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
         margin-bottom: 25px;
+        overflow: visible;
     }
 
     .quick-nav .nav-item {
         font-size: 12px;
         padding: 12px 4px;
+        white-space: normal;
     }
 }
 </style>
