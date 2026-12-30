@@ -80,6 +80,16 @@
         padding: 12px 4px;
     }
 }
+    /* スマホのときだけ改行 */
+.sp-br {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .sp-br {
+        display: inline;
+    }
+}
 </style></head><body>
 <nav class="quick-nav" aria-label="メインナビゲーション"><a class="nav-item" href="./index.html" aria-current="page">🏡 ホーム</a><a class="nav-item" href="./discover.html">🐞 生き物を調べる</a><a class="nav-item" href="./book.html">📖 わたしの図鑑</a><a class="nav-item" href="./map.html">🌿 ガーデンマップ</a></nav>
-<main><div class="gate"><div class="sprig" aria-hidden="true">❧ ✿ ❧</div><h1>萌木の村の小さないきもの図鑑</h1><p class="intro">🌼 森のなかで出会った、小さな命を集めよう 🌼</p><div class="home-links"><a href="./discover.html">🐞 生き物を調べる<small>写真から昆虫や植物の名前を調べる</small></a><a href="./book.html">📖 わたしの図鑑<small>見つけた生き物を振り返る</small></a><a href="./map.html">🌿 ガーデンマップ<small>庭をめぐり、発見した場所を選ぶ</small></a></div></div></main></body></html>
+<main><div class="gate"><div class="sprig" aria-hidden="true">❧ ✿ ❧</div><h1>萌木の村の小さな<br class="sp-br">いきもの図鑑</h1><p class="intro">🌼 森のなかで出会った、小さな命を集めよう 🌼</p><div class="home-links"><a href="./discover.html">🐞 生き物を調べる<small>写真から昆虫や植物の名前を調べる</small></a><a href="./book.html">📖 わたしの図鑑<small>見つけた生き物を振り返る</small></a><a href="./map.html">🌿 ガーデンマップ<small>庭をめぐり、発見した場所を選ぶ</small></a></div></div></main></body></html>
