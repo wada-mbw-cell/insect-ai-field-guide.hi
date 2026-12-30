@@ -818,6 +818,16 @@ footer {
         white-space: normal;
     }
 }
+  /* スマホのときだけ改行 */
+.sp-br {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .sp-br {
+        display: inline;
+    }
+}
  </style>
 
 </head>
