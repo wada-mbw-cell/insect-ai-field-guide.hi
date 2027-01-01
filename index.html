@@ -190,4 +190,70 @@
 
 </section><div class="home-links"><a href="./discover.html">🐞 生き物を調べる<small>写真から昆虫や植物の名前を調べる</small></a><a href="./book.html">📖 わたしの図鑑<small>見つけた生き物を振り返る</small></a><a href="./map.html">🌿 ガーデンマップ<small>庭をめぐり、発見した場所を選ぶ</small></a>
 
-<a href="./mission.html">🏅 森のミッション帳<small>森の冒険に挑戦して、特別な証を手に入れよう</small></a></div></div></main></body></html>
+<a href="./mission.html">🏅 森のミッション帳<small>森の冒険に挑戦して、特別な証を手に入れよう</small></a></div></div></main><script>
+
+function updateHomeMissions() {
+
+    let completed = {};
+
+    try {
+        completed = JSON.parse(
+            localStorage.getItem('moegi.missions.v1') || '{}'
+        ) || {};
+    } catch (e) {
+        completed = {};
+    }
+
+    const tasks = [
+        { id: 'b1', title: 'チョウを見つけよう' },
+        { id: 'b2', title: '花を見つけよう' },
+        { id: 'b3', title: '甲虫を見つけよう' }
+    ];
+
+    const count = tasks.filter(task =>
+        completed[task.id]
+    ).length;
+
+    document.getElementById('home-progress').textContent =
+        count + ' / 3 達成';
+
+    document.getElementById('home-progress-bar').value =
+        count;
+
+    const list = document.querySelector('.home-mission-tasks');
+
+    list.replaceChildren();
+
+    tasks.forEach(task => {
+
+        const item = document.createElement('p');
+
+        if (completed[task.id]) {
+
+            item.textContent = '🏅 ' + task.title + '　達成！';
+            item.style.background = '#e5ecd6';
+            item.style.borderColor = '#81936b';
+            item.style.color = '#526044';
+
+        } else {
+
+            item.textContent = '🔒 ' + task.title;
+
+        }
+
+        list.appendChild(item);
+
+    });
+
+    if (count === 3) {
+        document.getElementById('home-progress').textContent =
+            '🎉 全ミッション達成！';
+    }
+
+}
+
+updateHomeMissions();
+
+window.addEventListener('pageshow', updateHomeMissions);
+
+</script></body></html>
