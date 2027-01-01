@@ -122,7 +122,7 @@ button:hover, .home-button:hover {
             <p>達成称号：森の探検家</p>
 
            <button id="beginner">
-    冒険をはじめる
+    達成状況を見る
 </button>
 
         </section>
@@ -141,7 +141,7 @@ button:hover, .home-button:hover {
             <p>達成称号：ガーデン博士</p>
 
             <button id="advanced">
-    冒険をはじめる
+    達成状況を見る
 </button>
 
         </section>
@@ -207,6 +207,18 @@ function showCourse(course) {
 
     const data = missions[course];
 
+    let completed = {};
+
+    try {
+        completed = JSON.parse(
+            localStorage.getItem('moegi.missions.v1') || '{}'
+        ) || {};
+    } catch (e) {
+        completed = {};
+    }
+
+    const prefix = course === 'beginner' ? 'b' : 'a';
+
     courseList.hidden = true;
     missionPanel.hidden = false;
 
@@ -216,31 +228,40 @@ function showCourse(course) {
     document.getElementById('course-description').textContent =
         data.description;
 
+    const count = data.tasks.filter((task, index) =>
+        completed[prefix + (index + 1)]
+    ).length;
+
     document.getElementById('mission-progress').textContent =
-        '達成数：0 / ' + data.tasks.length;
+        '達成数：' + count + ' / ' + data.tasks.length;
 
     const list = document.getElementById('mission-list');
 
     list.replaceChildren();
 
-    data.tasks.forEach(task => {
+    data.tasks.forEach((task, index) => {
+
+        const done = completed[prefix + (index + 1)];
 
         const card = document.createElement('div');
-
         card.className = 'course-card';
 
         const icon = document.createElement('div');
         icon.className = 'course-icon';
-        icon.textContent = '🔒';
+        icon.textContent = done ? '🏅' : '🔒';
 
         const title = document.createElement('h2');
         title.textContent = task;
 
         const status = document.createElement('p');
-        status.textContent = '未達成';
+        status.textContent = done ? '達成済み！' : '未達成';
+
+        if (done) {
+            card.style.background = '#e5ecd6';
+            card.style.borderColor = '#81936b';
+        }
 
         card.append(icon, title, status);
-
         list.appendChild(card);
 
     });
