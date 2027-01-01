@@ -980,7 +980,7 @@ area: window.selectedGardenAreaName || (() => { try { return localStorage.getIte
     });
   }
 }
-async function analyze(){if(busy||!source||!classifier||activeMode!==mode)return;busy=true;controls();$('results').replaceChildren();$('cropBox').hidden=true;draw();const start=performance.now();let note=mode==='plant'?'植物：中央領域で解析':'画像全体で解析';try{let im=source;if(mode==='insect'&&$('auto').checked){try{const b=await detect(source);if(b){draw(b);const c=$('crop');c.width=b.w;c.height=b.h;c.getContext('2d').drawImage(source,b.x,b.y,b.w,b.h,0,0,b.w,b.h);$('cropBox').hidden=false;im=c;note='自動切り抜きで解析';}else note='昆虫を検出できず、画像全体で解析';}catch(e){note='検出失敗（'+e.message+'）：画像全体で解析';}}statusText('種類を識別中…');await new Promise(r=>setTimeout(r,30));const p=mode==='plant'?prepPlant(im):prep(im,224,true),o=await classifier.run({[classifier.inputNames[0]]:p.tensor}),v=Array.from(o[classifier.outputNames[0]].data);if(v.length!==Object.keys(labels).length)throw Error('出力とラベル数が不一致');const m=Math.max(...v),exp=v.map(x=>Math.exp(x-m)),sum=exp.reduce((a,b)=>a+b,0),ranking=exp.map((x,index)=>({index,score:x/sum})).sort((a,b)=>b.score-a.score).slice(0,5);show(ranking);awardStamp(ranking[0]);statusText(note+' ／ '+((performance.now()-start)/1000).toFixed(2)+'秒'+(ranking[0].score<.3?' ／ 識別が困難です。近づいて再撮影してください。':' ／ 解析完了！'));}catch(e){statusText('解析エラー：'+e.message);}finally{busy=false;controls();}}
+async function analyze(){if(busy||!source||!classifier||activeMode!==mode)return;busy=true;controls();$('results').replaceChildren();$('cropBox').hidden=true;draw();const start=performance.now();let note=mode==='plant'?'植物：中央領域で解析':'画像全体で解析';try{let im=source;if(mode==='insect'&&$('auto').checked){try{const b=await detect(source);if(b){draw(b);const c=$('crop');c.width=b.w;c.height=b.h;c.getContext('2d').drawImage(source,b.x,b.y,b.w,b.h,0,0,b.w,b.h);$('cropBox').hidden=false;im=c;note='自動切り抜きで解析';}else note='昆虫を検出できず、画像全体で解析';}catch(e){note='検出失敗（'+e.message+'）：画像全体で解析';}}statusText('種類を識別中…');await new Promise(r=>setTimeout(r,30));const p=mode==='plant'?prepPlant(im):prep(im,224,true),o=await classifier.run({[classifier.inputNames[0]]:p.tensor}),v=Array.from(o[classifier.outputNames[0]].data);if(v.length!==Object.keys(labels).length)throw Error('出力とラベル数が不一致');const m=Math.max(...v),exp=v.map(x=>Math.exp(x-m)),sum=exp.reduce((a,b)=>a+b,0),ranking=exp.map((x,index)=>({index,score:x/sum})).sort((a,b)=>b.score-a.score).slice(0,5);show(ranking);awardStamp(ranking[0]);awardMission(ranking[0]);statusText(note+' ／ '+((performance.now()-start)/1000).toFixed(2)+'秒'+(ranking[0].score<.3?' ／ 識別が困難です。近づいて再撮影してください。':' ／ 解析完了！'));}catch(e){statusText('解析エラー：'+e.message);}finally{busy=false;controls();}}
 
 const stampTypes=[
  {id:'ladybug',name:'テントウムシ',image:'stamp_ladybug.webp',genera:['Coccinella','Harmonia','Adalia','Propylea','Henosepilachna','Epilachna','Hippodamia','Chilocorus','Coleomegilla','Aiolocaria','Oenopia','Calvia','Anatis','Scymnus'],taxa:['Coccinellidae']},
@@ -994,6 +994,106 @@ function awardStamp(top){$('stampNotice').textContent='';if(mode!=='insect'||!to
 $('stampReset').addEventListener('click',()=>{if(busy)return;if(!confirm('獲得したスタンプをすべてリセットしますか？\nこの操作は元に戻せません。'))return;try{localStorage.removeItem(stampKey);}catch(e){$('stampNotice').textContent='保存データを削除できませんでした。';return;}earned={};renderStamps();$('stampNotice').textContent='スタンプをリセットしました。';});
 renderStamps();if(!storageOK)$('stampNotice').textContent='保存領域を利用できません。履歴が残らない場合があります。';
 
+ // ===== ミッション自動達成機能 =====
+
+const missionKey = 'moegi.missions.v1';
+
+function awardMission(top) {
+
+    if (!top || !Number.isFinite(top.score) || top.score < 0.30) {
+        return;
+    }
+
+    const scientific = (labels[top.index]?.scientific || '').trim();
+    const genus = scientific.split(/\s+/)[0];
+
+    let completed = {};
+    let found = [];
+
+    try {
+        completed = JSON.parse(localStorage.getItem(missionKey) || '{}') || {};
+    } catch (e) {
+        completed = {};
+    }
+
+    function complete(id, title) {
+        if (!completed[id]) {
+            completed[id] = new Date().toISOString();
+            found.push(title);
+        }
+    }
+
+    if (mode === 'insect') {
+
+        const type = stampTypes.find(t =>
+            t.genera.includes(genus) ||
+            t.taxa.includes(scientific)
+        );
+
+        if (type?.id === 'butterfly') {
+            complete('b1', 'チョウを見つけよう');
+        }
+
+        if (type?.id === 'beetle' || type?.id === 'ladybug') {
+            complete('b3', '甲虫を見つけよう');
+        }
+
+        if (genus === 'Papilio') {
+            complete('a1', 'アゲハチョウを見つけよう');
+        }
+
+        if (type?.id === 'ladybug') {
+            complete('a2', 'テントウムシを見つけよう');
+        }
+
+        if (['Anax', 'Orthetrum', 'Sympetrum',
+             'Libellula', 'Crocothemis'].includes(genus)) {
+            complete('a3', 'トンボを見つけよう');
+        }
+
+    }
+
+    if (mode === 'plant') {
+
+        if (gardenNames[scientific] ||
+            ['Rosa', 'Trifolium', 'Papaver'].includes(genus)) {
+            complete('b2', '花を見つけよう');
+        }
+
+        if (genus === 'Rosa') {
+            complete('a4', 'バラを見つけよう');
+        }
+
+        if (['Dryopteris', 'Asplenium', 'Pteris',
+             'Athyrium', 'Polystichum'].includes(genus)) {
+            complete('a5', 'シダ植物を見つけよう');
+        }
+
+    }
+
+    if (found.length === 0) return;
+
+    try {
+        localStorage.setItem(missionKey, JSON.stringify(completed));
+    } catch (e) {
+        return;
+    }
+
+    const notice = document.createElement('article');
+
+    notice.style.background = '#edf0dc';
+    notice.style.border = '4px double #b99a50';
+    notice.style.textAlign = 'center';
+    notice.style.color = '#526044';
+
+    notice.textContent =
+        '🎉 ミッション達成！ ' + found.join(' ／ ');
+
+    notice.setAttribute('role', 'status');
+
+    $('results').prepend(notice);
+
+}
 // ===== マイ図鑑：IndexedDB =====
 
 let bookDB = null;
