@@ -121,9 +121,9 @@ button:hover, .home-button:hover {
 
             <p>達成称号：森の探検家</p>
 
-            <button id="beginner" disabled>
-                準備中
-            </button>
+           <button id="beginner">
+    冒険をはじめる
+</button>
 
         </section>
 
@@ -140,9 +140,9 @@ button:hover, .home-button:hover {
 
             <p>達成称号：ガーデン博士</p>
 
-            <button id="advanced" disabled>
-                準備中
-            </button>
+            <button id="advanced">
+    冒険をはじめる
+</button>
 
         </section>
 
@@ -154,8 +154,129 @@ button:hover, .home-button:hover {
         ふたつの冒険を達成すると、<br>
         特別な証が手に入ります。
     </p>
+<section id="mission-panel" hidden>
 
+    <div class="decoration">❧ ── ❧</div>
+
+    <h2 id="course-title"></h2>
+
+    <p id="course-description"></p>
+
+    <p id="mission-progress">
+        達成数：0
+    </p>
+
+    <div id="mission-list"></div>
+
+    <button id="back-course">
+        コース選択に戻る
+    </button>
+
+</section>
 </main>
+<script>
 
+const missions = {
+    beginner: {
+        title: '初心者コース',
+        description: '身近な生き物を見つけよう！',
+        tasks: [
+            'チョウを見つけよう',
+            '花を見つけよう',
+            '甲虫を見つけよう'
+        ]
+    },
+
+    advanced: {
+        title: '上級者コース',
+        description: '森の生き物をもっと詳しく観察しよう！',
+        tasks: [
+            'アゲハチョウを見つけよう',
+            'テントウムシを見つけよう',
+            'トンボを見つけよう',
+            'バラを見つけよう',
+            'シダ植物を見つけよう'
+        ]
+    }
+};
+
+const courseList = document.querySelector('.course-list');
+const missionPanel = document.getElementById('mission-panel');
+
+function showCourse(course) {
+
+    const data = missions[course];
+
+    courseList.hidden = true;
+    missionPanel.hidden = false;
+
+    document.getElementById('course-title').textContent =
+        data.title;
+
+    document.getElementById('course-description').textContent =
+        data.description;
+
+    document.getElementById('mission-progress').textContent =
+        '達成数：0 / ' + data.tasks.length;
+
+    const list = document.getElementById('mission-list');
+
+    list.replaceChildren();
+
+    data.tasks.forEach(task => {
+
+        const card = document.createElement('div');
+
+        card.className = 'course-card';
+
+        const icon = document.createElement('div');
+        icon.className = 'course-icon';
+        icon.textContent = '🔒';
+
+        const title = document.createElement('h2');
+        title.textContent = task;
+
+        const status = document.createElement('p');
+        status.textContent = '未達成';
+
+        card.append(icon, title, status);
+
+        list.appendChild(card);
+
+    });
+
+    missionPanel.scrollIntoView({
+        behavior: 'smooth'
+    });
+
+}
+
+document.getElementById('beginner').addEventListener('click', () => {
+    showCourse('beginner');
+});
+
+document.getElementById('advanced').addEventListener('click', () => {
+    showCourse('advanced');
+});
+
+document.getElementById('back-course').addEventListener('click', () => {
+
+    missionPanel.hidden = true;
+    courseList.hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+});
+
+</script>
+
+<style>
+[hidden] {
+    display: none !important;
+}
+</style>
 </body>
 </html>
