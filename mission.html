@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>森のミッション帳</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Kiwi+Maru:wght@400;500&display=swap');
+
+* {    box-sizing: border-box;   }
+
+body {
+    margin: 0;
+    padding: 25px 15px 50px;
+    background: #46513b;
+    color: #594b38;
+    font-family: 'Kiwi Maru', serif;
+    text-align: center;
+}
+
+main {
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 25px 18px;
+    background: #f7efdb;
+    border: 6px double #ad9360;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px #0003;
+}
+
+h1, h2 {
+    font-family: 'Kaisei Decol', serif;    color: #526044;    }
+
+h1 {    font-size: 28px;   }
+
+.subtitle {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.course-card {
+    margin: 25px 0;
+    padding: 22px 15px;
+    background: #fffaf0;
+    border: 3px double #b6a078;
+    border-radius: 10px;
+}
+
+.course-icon {
+    font-size: 45px;
+}
+
+.course-card p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+button, .home-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #526044;
+    color: #fff8e8;
+    border: 3px double #c6ad77;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .home-button:hover {
+    background: #687858;
+}
+
+.decoration {
+    color: #ad9360;
+    letter-spacing: 8px;
+    margin: 20px 0;
+}
+
+@media (min-width: 650px) {
+    .course-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="home-button">
+    ホームへ戻る
+</a>
+
+<main>
+
+    <div class="decoration">❧ ── ❧</div>
+
+    <h1>森のミッション帳</h1>
+
+    <p class="subtitle">
+        森に隠された小さな発見を集めよう。<br>
+        あなたはどちらの冒険に出かけますか？
+    </p>
+
+    <div class="course-list">
+
+        <section class="course-card">
+
+            <div class="course-icon">🌱</div>
+
+            <h2>初心者コース</h2>
+
+            <p>
+                はじめての森の冒険。<br>
+                身近な虫や植物を探してみよう。
+            </p>
+
+            <p>達成称号：森の探検家</p>
+
+            <button id="beginner" disabled>
+                準備中
+            </button>
+
+        </section>
+
+        <section class="course-card">
+
+            <div class="course-icon">🌳</div>
+
+            <h2>上級者コース</h2>
+
+            <p>
+                森の秘密をもっと深く知る冒険。<br>
+                少し難しいお題に挑戦しよう。
+            </p>
+
+            <p>達成称号：ガーデン博士</p>
+
+            <button id="advanced" disabled>
+                準備中
+            </button>
+
+        </section>
+
+    </div>
+
+    <div class="decoration">❧ ── ❧</div>
+
+    <p class="subtitle">
+        ふたつの冒険を達成すると、<br>
+        特別な証が手に入ります。
+    </p>
+
+</main>
+
+</body>
+</html>
