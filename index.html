@@ -90,10 +90,104 @@
         display: inline;
     }
 }
+    .home-mission {
+    margin: 25px auto;
+    padding: 20px 15px;
+    background: #fffaf0;
+    border: 4px double #b6a078;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #594b3815;
+    color: #594b38;
+}
+
+.home-mission h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    color: #526044;
+}
+
+.home-mission p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.mission-progress-text {
+    margin: 15px 0 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #526044;
+}
+
+#home-progress-bar {
+    width: 90%;
+    height: 12px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e5dcc7;
+}
+
+#home-progress-bar::-webkit-progress-bar {
+    background: #e5dcc7;
+    border-radius: 20px;
+}
+
+#home-progress-bar::-webkit-progress-value {
+    background: #81936b;
+    border-radius: 20px;
+}
+
+#home-progress-bar::-moz-progress-bar {
+    background: #81936b;
+}
+
+.home-mission-tasks {
+    margin: 18px 0;
+    text-align: left;
+}
+
+.home-mission-tasks p {
+    padding: 10px 12px;
+    margin: 8px 0;
+    background: #f3ecdc;
+    border: 1px solid #d6c5a1;
+    border-radius: 6px;
+}
+
+.mission-detail {
+    display: inline-block;
+    margin-top: 5px;
+    color: #526044;
+    font-size: 14px;
+    text-decoration: underline;
+}
 </style></head><body>
 <nav class="quick-nav" aria-label="メインナビゲーション"><a class="nav-item" href="./index.html" aria-current="page">🏡 ホーム</a><a class="nav-item" href="./discover.html">🐞 生き物を調べる</a><a class="nav-item" href="./book.html">📖 わたしの図鑑</a><a class="nav-item" href="./map.html">🌿 ガーデンマップ</a>
 <a class="nav-item" href="./mission.html">🏅 ミッション帳</a>
 </nav>
-<main><div class="gate"><div class="sprig" aria-hidden="true">❧ ✿ ❧</div><h1>萌木の村の小さな<br class="sp-br">いきもの図鑑</h1><p class="intro">🌼 森のなかで出会った、小さな命を集めよう 🌼</p><div class="home-links"><a href="./discover.html">🐞 生き物を調べる<small>写真から昆虫や植物の名前を調べる</small></a><a href="./book.html">📖 わたしの図鑑<small>見つけた生き物を振り返る</small></a><a href="./map.html">🌿 ガーデンマップ<small>庭をめぐり、発見した場所を選ぶ</small></a>
+<main><div class="gate"><div class="sprig" aria-hidden="true">❧ ✿ ❧</div><h1>萌木の村の小さな<br class="sp-br">いきもの図鑑</h1><p class="intro">🌼 森のなかで出会った、小さな命を集めよう 🌼</p><section class="home-mission">
+
+    <h2>🌱 森の小さなミッション</h2>
+
+    <p>森を散策しながら、3つの生き物を見つけよう！</p>
+
+    <div class="mission-progress-text" id="home-progress">
+        0 / 3 達成
+    </div>
+
+    <progress id="home-progress-bar" value="0" max="3"></progress>
+
+    <div class="home-mission-tasks">
+        <p>🔒 チョウを見つけよう</p>
+        <p>🔒 花を見つけよう</p>
+        <p>🔒 甲虫を見つけよう</p>
+    </div>
+
+    <a href="./mission.html" class="mission-detail">
+        ミッション帳を見る →
+    </a>
+
+</section><div class="home-links"><a href="./discover.html">🐞 生き物を調べる<small>写真から昆虫や植物の名前を調べる</small></a><a href="./book.html">📖 わたしの図鑑<small>見つけた生き物を振り返る</small></a><a href="./map.html">🌿 ガーデンマップ<small>庭をめぐり、発見した場所を選ぶ</small></a>
 
 <a href="./mission.html">🏅 森のミッション帳<small>森の冒険に挑戦して、特別な証を手に入れよう</small></a></div></div></main></body></html>
